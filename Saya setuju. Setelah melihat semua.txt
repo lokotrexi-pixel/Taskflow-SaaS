@@ -1,0 +1,150 @@
+Saya setuju. Setelah melihat semua kebutuhanmu selama beberapa hari terakhir, saya rasa kita jangan membuat web yang terlalu ambisius.
+
+Target kita sekarang adalah:
+
+✅ Memenuhi instruksi dosen.
+✅ UI/UX modern seperti startup.
+✅ Database sederhana.
+✅ CRUD mudah.
+✅ Bisa selesai.
+✅ Mudah dipresentasikan.
+
+Kalau begitu, kita turunkan scope sedikit.
+
+Final Project UAS
+Nama
+
+TaskFlow
+
+Modern Project & Task Management SaaS
+
+Studi Kasus
+
+Banyak mahasiswa, freelancer, dan tim kecil masih mencatat tugas melalui chat atau catatan sehingga pekerjaan tidak terorganisir, deadline sering terlewat, dan progres proyek sulit dipantau.
+
+Solusi
+
+TaskFlow membantu pengguna mengelola proyek dan tugas secara online melalui dashboard yang modern dan mudah digunakan.
+
+Database
+
+Kita cukup pakai 4 tabel utama.
+
+users
+workspaces
+projects
+tasks
+
+Relasinya:
+
+User
+│
+└── Workspace
+      │
+      └── Project
+              │
+              └── Task
+
+Tidak ada tabel lain.
+
+Fitur
+Landing Page
+Hero
+Features
+Pricing
+CTA
+Footer
+Authentication
+Login
+Register
+Logout
+Dashboard
+Total Workspace
+Total Project
+Total Task
+Task Selesai
+Progress
+Workspace
+Tambah
+Edit
+Hapus
+Search
+Project
+Tambah
+Edit
+Hapus
+Search
+Task
+Tambah
+Edit
+Hapus
+Status
+Deadline
+Profile
+Edit Nama
+Edit Foto
+Pricing
+
+Basic
+
+1 Workspace
+5 Project
+Unlimited Task
+Dashboard
+Search
+Calendar
+
+Premium
+
+Unlimited Workspace
+Unlimited Project
+Dashboard + Analytics
+Export PDF
+Activity Log
+Custom Theme
+
+Catatan: Semua fitur Premium tetap aktif untuk demo UAS.
+
+Tech Stack
+Laravel 12
+Tailwind CSS
+Alpine.js
+PostgreSQL (Supabase)
+Railway
+Chart.js
+Lucide Icons
+
+GSAP dan Lenis kita tunda dulu. Kalau nanti masih ada waktu, baru kita tambahkan animasi. Yang penting aplikasi selesai dulu.
+
+Cara kerja aplikasi
+Landing Page
+
+↓
+
+Register
+
+↓
+
+Login
+
+↓
+
+Dashboard
+
+↓
+
+Workspace
+
+↓
+
+Project
+
+↓
+
+Task
+
+↓
+
+Logout
+
+Sangat sederhana.
