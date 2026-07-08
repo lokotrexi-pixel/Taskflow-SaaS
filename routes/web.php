@@ -2,6 +2,118 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\WorkspaceController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\WorkspaceSwitchController;
+use App\Http\Controllers\PricingController;
+
+/*
+|--------------------------------------------------------------------------
+| LANDING PAGE (PUBLIC)
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/', function () {
-    return view('welcome');
+    return view('landing');
+})->name('landing');
+
+
+/*
+|--------------------------------------------------------------------------
+| AUTH ROUTES
+|--------------------------------------------------------------------------
+*/
+
+require __DIR__.'/auth.php';
+
+
+/*
+|--------------------------------------------------------------------------
+| PROTECTED ROUTES (SAAS CORE)
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth'])->group(function () {
+
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARD
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | WORKSPACE
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource('workspaces', WorkspaceController::class);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | WORKSPACE SWITCH (🔥 PENTING SAAS)
+    |--------------------------------------------------------------------------
+    */
+
+    Route::post('/workspace/switch', [WorkspaceSwitchController::class, 'switch'])
+        ->name('workspace.switch');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PROJECT
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource('projects', ProjectController::class);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | TASK
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource('tasks', TaskController::class);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PRICING / PREMIUM DEMO
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/pricing', [PricingController::class, 'index'])
+        ->name('pricing.index');
+
+    Route::post('/pricing/upgrade', [PricingController::class, 'upgrade'])
+        ->name('pricing.upgrade');
+
+    Route::post('/pricing/basic', [PricingController::class, 'basic'])
+        ->name('pricing.basic');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PROFILE
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
+
 });

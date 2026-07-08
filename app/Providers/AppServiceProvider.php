@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Workspace;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('*', function ($view) {
+
+            if (Auth::check()) {
+
+                $view->with([
+                    'navbarWorkspaces' => Workspace::where('user_id', Auth::id())
+                        ->latest()
+                        ->get(),
+
+                    'activeWorkspace' => session('active_workspace_id'),
+                ]);
+            }
+        });
     }
 }
