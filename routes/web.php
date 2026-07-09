@@ -9,6 +9,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\WorkspaceSwitchController;
 use App\Http\Controllers\PricingController;
+use App\Http\Controllers\ExportController;
 
 /*
 |--------------------------------------------------------------------------
@@ -101,6 +102,14 @@ Route::middleware(['auth'])->group(function () {
         ->name('pricing.basic');
 
 
+        /*
+|--------------------------------------------------------------------------
+| EXPORT PDF
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/export/workspace', [ExportController::class, 'workspace'])
+    ->name('export.workspace');
     /*
     |--------------------------------------------------------------------------
     | PROFILE

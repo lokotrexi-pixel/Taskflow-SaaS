@@ -46,6 +46,128 @@
 
     @endif
 
+@if(Auth::user()->is_premium)
+
+<form method="GET" action="{{ route('tasks.index') }}" class="mb-6">
+
+    <div class="grid md:grid-cols-4 gap-4">
+
+        <input
+            type="text"
+            name="search"
+            value="{{ request('search') }}"
+            placeholder="Search task..."
+            class="border rounded-lg px-4 py-2">
+
+
+        <select
+            name="status"
+            class="border rounded-lg px-4 py-2">
+
+            <option value="">
+                All Status
+            </option>
+
+            <option value="todo"
+            {{ request('status') == 'todo' ? 'selected' : '' }}>
+                Todo
+            </option>
+
+            <option value="doing"
+            {{ request('status') == 'doing' ? 'selected' : '' }}>
+                In Progress
+            </option>
+
+            <option value="done"
+            {{ request('status') == 'done' ? 'selected' : '' }}>
+                Done
+            </option>
+
+        </select>
+
+
+        <select
+            name="project"
+            class="border rounded-lg px-4 py-2">
+
+            <option value="">
+                All Projects
+            </option>
+
+
+            @foreach($projects as $project)
+
+                <option
+                    value="{{ $project->id }}"
+                    {{ request('project') == $project->id ? 'selected' : '' }}>
+
+                    {{ $project->name }}
+
+                </option>
+
+            @endforeach
+
+
+        </select>
+
+
+        <button
+            class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg px-4">
+
+            🔍 Filter
+
+        </button>
+
+
+    </div>
+
+</form>
+
+
+@else
+
+
+<div class="mb-6 bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-5">
+
+    <div class="flex items-center gap-3">
+
+        <div class="text-2xl">
+            🔒
+        </div>
+
+
+        <div>
+
+            <h3 class="font-bold text-gray-800">
+                Advanced Search & Filter
+            </h3>
+
+
+            <p class="text-gray-600 text-sm">
+                Cari task lebih cepat berdasarkan keyword,
+                status, dan project dengan Premium.
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+    <a href="{{ route('pricing.index') }}"
+       class="inline-block mt-4 bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700">
+
+        ⭐ Upgrade Premium
+
+    </a>
+
+
+</div>
+
+
+@endif
+
 
     <div class="bg-white shadow rounded-xl overflow-hidden">
 
@@ -230,5 +352,6 @@
     </div>
 
 </div>
+
 
 </x-app-layout>

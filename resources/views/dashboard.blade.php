@@ -1,3 +1,4 @@
+
 <x-app-layout>
 
 <div class="max-w-7xl mx-auto py-10">
@@ -81,7 +82,11 @@
 
     <!-- HEADER -->
 
-    <div class="mb-10">
+    <!-- HEADER -->
+
+<div class="mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+    <div>
 
         <h1 class="text-3xl font-bold text-gray-800">
             SaaS Control Center
@@ -92,6 +97,29 @@
         </p>
 
     </div>
+
+    @if($isPremium)
+
+        <a href="{{ route('export.workspace') }}"
+           target="_blank"
+           class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+
+            📄 Export Report
+
+        </a>
+
+    @else
+
+        <a href="{{ route('pricing.index') }}"
+           class="inline-flex items-center gap-2 bg-gray-900 hover:bg-black text-white px-5 py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+
+            🔒 Export Report (Premium)
+
+        </a>
+
+    @endif
+
+</div>
 
 
 
@@ -210,6 +238,42 @@
 
 
     <!-- QUICK STATS -->
+     @if($isPremium)
+
+<div class="mt-8 bg-white rounded-xl shadow p-6">
+
+    <h2 class="text-lg font-bold mb-5">
+        📊 Advanced Analytics
+    </h2>
+
+    <div class="h-80">
+        <canvas id="taskChart"></canvas>
+    </div>
+
+</div>
+
+@else
+
+<div class="mt-8 bg-white rounded-xl shadow p-6 text-center">
+
+    <h2 class="text-lg font-bold">
+        📊 Advanced Analytics
+    </h2>
+
+    <p class="text-gray-500 mt-3">
+        Upgrade to Premium to unlock analytics.
+    </p>
+
+    <a href="{{ route('pricing.index') }}"
+       class="inline-block mt-5 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg">
+
+        Upgrade Now
+
+    </a>
+
+</div>
+
+@endif
 
     <div class="bg-white rounded-xl shadow p-6">
 
@@ -290,5 +354,128 @@
 
 </div>
 
+@if($isPremium)
+
+<div class="mt-8 bg-white rounded-xl shadow p-6">
+
+    <h2 class="text-lg font-bold mb-5">
+        🕒 Recent Activity
+    </h2>
+
+    @forelse($activities as $activity)
+
+        <div class="flex items-center justify-between border-b py-3 last:border-0">
+
+            <div>
+
+                @if($activity['type'] == 'project')
+
+                    <p class="font-medium">
+                        📁 Project
+                        <span class="font-bold">{{ $activity['title'] }}</span>
+                        created
+                    </p>
+
+                @else
+
+                    <p class="font-medium">
+                        ✅ Task
+                        <span class="font-bold">{{ $activity['title'] }}</span>
+                        created
+                    </p>
+
+                @endif
+
+            </div>
+
+            <span class="text-sm text-gray-500">
+                {{ $activity['time']->diffForHumans() }}
+            </span>
+
+        </div>
+
+    @empty
+
+        <p class="text-gray-500">
+            No recent activity.
+        </p>
+
+    @endforelse
+
+</div>
+
+@else
+
+<div class="mt-8 bg-white rounded-xl shadow p-6 text-center">
+
+    <h2 class="text-lg font-bold">
+        🕒 Activity Timeline
+    </h2>
+
+    <p class="text-gray-500 mt-3">
+        Upgrade to Premium to unlock Activity Timeline.
+    </p>
+
+    <a href="{{ route('pricing.index') }}"
+       class="inline-block mt-5 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg">
+
+        Upgrade Now
+
+    </a>
+
+</div>
+
+@endif
+
+@if($isPremium)
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ctx = document.getElementById('taskChart');
+
+    if (!ctx) return;
+
+    const taskData = @json([
+        $todoTask,
+        $doingTask,
+        $doneTask
+    ]);
+
+    new Chart(ctx, {
+
+        type: 'doughnut',
+
+        data: {
+            labels: ['Todo', 'Doing', 'Done'],
+            datasets: [{
+                data: taskData,
+                backgroundColor: [
+                    '#f59e0b',
+                    '#3b82f6',
+                    '#10b981'
+                ],
+                borderWidth: 0
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+
+    });
+
+});
+
+</script>
+
+@endif
 
 </x-app-layout>

@@ -125,20 +125,59 @@ class DashboardController extends Controller
             ->count();
 
         /*
-        |--------------------------------------------------------------------------
-        | Recent Data
-        |--------------------------------------------------------------------------
-        */
+|--------------------------------------------------------------------------
+| Recent Data
+|--------------------------------------------------------------------------
+*/
 
-        $recentProjects = Project::whereIn('workspace_id', $activeWorkspaceIds)
-            ->latest()
-            ->take(5)
-            ->get();
+$recentProjects = Project::whereIn('workspace_id', $activeWorkspaceIds)
+    ->latest()
+    ->take(5)
+    ->get();
 
-        $recentTasks = Task::whereIn('project_id', $projectIds)
-            ->latest()
-            ->take(5)
-            ->get();
+$recentTasks = Task::whereIn('project_id', $projectIds)
+    ->latest()
+    ->take(5)
+    ->get();
+
+/*
+|--------------------------------------------------------------------------
+| Activity Timeline
+|--------------------------------------------------------------------------
+*/
+
+$activities = collect()
+
+    ->merge(
+
+        $recentProjects->map(function ($project) {
+
+            return [
+                'type' => 'project',
+                'title' => $project->name,
+                'time' => $project->created_at,
+            ];
+
+        })
+
+    )
+
+    ->merge(
+
+        $recentTasks->map(function ($task) {
+
+            return [
+                'type' => 'task',
+                'title' => $task->title,
+                'time' => $task->created_at,
+            ];
+
+        })
+
+    )
+
+    ->sortByDesc('time')
+    ->take(8);
 
         /*
         |--------------------------------------------------------------------------
@@ -168,6 +207,7 @@ class DashboardController extends Controller
 
             'recentProjects',
             'recentTasks',
+            'activities',
 
             'isPremium',
             'premiumAnimation'

@@ -10,103 +10,117 @@ use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        $workspaceId = session('active_workspace_id');
+    
 
-        $tasks = Task::with(['project.workspace'])
-            ->whereHas('project.workspace', function ($query) use ($workspaceId) {
-
-                $query->where('user_id', Auth::id());
-
-                if ($workspaceId) {
-                    $query->where('id', $workspaceId);
-                }
-
-            })
-            ->latest()
-            ->paginate(10);
+/**
+ * Display a listing of the resource.
+ */
+public function index(Request $request)
+{
+    $workspaceId = session('active_workspace_id');
 
 
-        return view('tasks.index', compact('tasks'));
+    if (!$workspaceId) {
+
+        return redirect()
+            ->route('workspaces.index')
+            ->with('error', 'Pilih Workspace terlebih dahulu.');
+
     }
 
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        $workspaceId = session('active_workspace_id');
 
+    // Premium Feature: Advanced Search & Filter
+    if (
+        !Auth::user()->is_premium &&
+        (
+            $request->filled('search') ||
+            $request->filled('status') ||
+            $request->filled('project')
+        )
+    ) {
 
-        if (!$workspaceId) {
+        return redirect()
+            ->route('pricing.index')
+            ->with(
+                'error',
+                '🔒 Advanced Search & Filter is available only for Premium users.'
+            );
 
-            return redirect()
-                ->route('workspaces.index')
-                ->with('error', 'Pilih Workspace terlebih dahulu.');
-
-        }
-
-
-        $workspace = Workspace::where('id', $workspaceId)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
-
-
-        if ($workspace->is_premium && !Auth::user()->is_premium) {
-
-            return redirect()
-                ->route('pricing.index')
-                ->with('error', '🔒 This workspace requires Premium access.');
-
-        }
-
-
-        $taskCount = Task::whereHas('project', function ($query) use ($workspaceId) {
-
-            $query->where('workspace_id', $workspaceId);
-
-        })->count();
-
-
-
-        // Basic maksimal 5 task
-        if (!Auth::user()->is_premium && $taskCount >= 5) {
-
-            return redirect()
-                ->route('pricing.index')
-                ->with('error', 'You have reached the Basic plan limit. Upgrade to Premium to create more tasks.');
-
-        }
-
-
-        $projects = Project::whereHas('workspace', function ($query) use ($workspaceId) {
-
-            $query->where('user_id', Auth::id());
-
-            if ($workspaceId) {
-                $query->where('id', $workspaceId);
-            }
-
-        })->get();
-
-
-
-        if ($projects->isEmpty()) {
-
-            return redirect()
-                ->route('projects.index')
-                ->with('error', 'Tidak ada Project. Silakan buat Project terlebih dahulu.');
-
-        }
-
-
-        return view('tasks.create', compact('projects'));
     }
+
+
+
+    // Ambil project sesuai workspace aktif
+    $projects = Project::whereHas('workspace', function ($query) use ($workspaceId) {
+
+        $query->where('user_id', Auth::id())
+              ->where('id', $workspaceId);
+
+    })
+    ->orderBy('name')
+    ->get();
+
+
+
+    // Ambil task sesuai workspace aktif
+    $tasks = Task::with(['project.workspace'])
+
+        ->whereHas('project.workspace', function ($query) use ($workspaceId) {
+
+            $query->where('user_id', Auth::id())
+                  ->where('id', $workspaceId);
+
+        })
+
+
+        // Premium Search
+        ->when($request->filled('search'), function ($query) use ($request) {
+
+            $query->where('title', 'like', '%' . $request->search . '%');
+
+        })
+
+
+        // Premium Filter Status
+        ->when($request->filled('status'), function ($query) use ($request) {
+
+            $query->where('status', $request->status);
+
+        })
+
+
+        // Premium Filter Project
+        ->when($request->filled('project'), function ($query) use ($request, $workspaceId) {
+
+            $query->where('project_id', $request->project)
+
+                ->whereHas('project', function ($q) use ($workspaceId) {
+
+                    if ($workspaceId) {
+
+                        $q->where('workspace_id', $workspaceId);
+
+                    }
+
+                });
+
+        })
+
+
+        ->latest()
+
+        ->paginate(10)
+
+        ->withQueryString();
+
+
+
+    return view('tasks.index', compact(
+        'tasks',
+        'projects'
+    ));
+}
 
 
 
