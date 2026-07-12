@@ -1,827 +1,296 @@
 # Opened Files
 ## File Name
-resources\views\layouts\app.blade.php
+composer.json
 ## File Content
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>{{ config('app.name', 'TaskFlow') }}</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    @vite([
-        'resources/css/app.css',
-        'resources/js/app.js'
-    ])
-
-    @php
-        use Illuminate\Support\Facades\Auth;
-
-        $navbarWorkspaces = Auth::check()
-            ? \App\Models\Workspace::where('user_id', Auth::id())->get()
-            : collect();
-
-        $activeWorkspace = session('active_workspace_id');
-    @endphp
-
-</head>
-
-<body class="font-[Inter] bg-[#09090F] text-white antialiased">
-
-
-<div class="min-h-screen relative overflow-hidden">
-
-    {{-- Background --}}
-    <div
-        class="absolute inset-0
-        bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),
-        linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)]
-        bg-[size:60px_60px] opacity-40">
-    </div>
-
-    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-indigo-600/20 blur-[150px] rounded-full"></div>
-
-    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-fuchsia-600/20 blur-[180px] rounded-full"></div>
-
-    <div class="relative z-10">
-
-        @auth
-
-            @include('layouts.navbar')
-
-        @endauth
-
-        <main class="max-w-7xl mx-auto px-6 py-10">
-
-            {{ $slot }}
-
-        </main>
-
-    </div>
-
-</div>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-    if (!document.startViewTransition) return;
-
-    document.querySelectorAll('a').forEach(link => {
-
-        const url = new URL(link.href);
-
-        if (
-            url.origin === window.location.origin &&
-            !link.href.includes('#')
-        ) {
-
-            link.addEventListener('click', e => {
-
-                e.preventDefault();
-
-                document.startViewTransition(() => {
-                    window.location.href = link.href;
-                });
-
-            });
-
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "laravel/laravel",
+    "type": "project",
+    "description": "The skeleton application for the Laravel framework.",
+    "keywords": ["laravel", "framework"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "barryvdh/laravel-dompdf": "^3.1",
+        "laravel/framework": "^13.8",
+        "laravel/tinker": "^3.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/breeze": "^2.4",
+        "laravel/pail": "^1.2.5",
+        "laravel/pao": "^1.0.6",
+        "laravel/pint": "^1.27",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.6",
+        "pestphp/pest": "^4.7",
+        "pestphp/pest-plugin-laravel": "^4.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "npm install --ignore-scripts",
+            "npm run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi @no_additional_args",
+            "@php artisan test"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate --graceful --ansi"
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
+
+# Opened Files
+## File Name
+resources\js\app.js
+## File Content
+import Alpine from 'alpinejs';
+import Chart from 'chart.js/auto';
+
+import './robot';
+
+import Lenis from 'lenis';
+
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+// Register GSAP Plugin
+gsap.registerPlugin(ScrollTrigger);
+
+// Global
+window.Chart = Chart;
+window.gsap = gsap;
+
+// Alpine
+window.Alpine = Alpine;
+Alpine.start();
+
+/*
+|--------------------------------------------------------------------------
+| Smooth Scroll (Lenis)
+|--------------------------------------------------------------------------
+*/
+
+const lenis = new Lenis({
+    duration: 1.2,
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.5,
+});
+
+function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+}
+
+requestAnimationFrame(raf);
+
+window.lenis = lenis;
+
+/*
+|--------------------------------------------------------------------------
+| Global Animation
+|--------------------------------------------------------------------------
+*/
+
+window.addEventListener("load", () => {
+
+    // Hero Animation
+    gsap.from(".hero-title", {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out"
+    });
+
+    gsap.from(".hero-text", {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        delay: 0.2,
+        ease: "power3.out"
+    });
+
+    gsap.from(".hero-image", {
+        x: 80,
+        opacity: 0,
+        duration: 1,
+        delay: 0.3,
+        ease: "power3.out"
+    });
+
+    // Scroll Reveal
+    gsap.utils.toArray(".reveal").forEach((item) => {
+
+        gsap.fromTo(
+            item,
+            {
+                opacity: 0,
+                y: 40
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                }
+            }
+        );
 
     });
 
 });
-</script>
-</body>
+/*
+|--------------------------------------------------------------------------
+| Hero 3D Mouse Effect
+|--------------------------------------------------------------------------
+*/
 
-</html>
-# Opened Files
-## File Name
-resources\views\components\app-layout.blade.php
-## File Content
-@php
-    use Illuminate\Support\Facades\Auth;
+const hero = document.querySelector(".hero-image");
 
-    $navbarWorkspaces = \App\Models\Workspace::where('user_id', Auth::id())->get();
-    $activeWorkspace = session('active_workspace_id');
-@endphp
+if(hero){
 
-<x-layouts.app>
+    window.addEventListener("mousemove",(e)=>{
 
-    @include('layouts.navbar')
+        const x = (window.innerWidth / 2 - e.clientX) / 35;
 
-    <main class="max-w-7xl mx-auto px-6 py-10">
+        const y = (window.innerHeight / 2 - e.clientY) / 35;
 
-        {{ $slot }}
+        gsap.to(hero,{
 
-    </main>
+            rotateY:-x,
 
-</x-layouts.app>
-# Opened Files
-## File Name
-resources\css\app.css
-## File Content
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+            rotateX:y,
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+            duration:.5,
 
-/* ===================================================
-   TASKFLOW DESIGN SYSTEM
-=================================================== */
+            ease:"power2.out"
 
-:root{
+        });
 
-    --bg:#09090B;
-    --bg2:#111827;
-
-    --glass:rgba(255,255,255,.05);
-
-    --border:rgba(255,255,255,.08);
-
-    --text:#F8FAFC;
-
-    --muted:#94A3B8;
-
-    --primary:#4F46E5;
-
-    --primary2:#6366F1;
-
-    --glow:#60A5FA;
+    });
 
 }
 
-/* ===================================================
-   GLOBAL
-=================================================== */
-
-*{
-
-    margin:0;
-
-    padding:0;
-
-    box-sizing:border-box;
-
-}
-
-html{
-
-    scroll-behavior:smooth;
-
-}
-
-body{
-
-    font-family:'Plus Jakarta Sans',sans-serif;
-
-    background:var(--bg);
-
-    color:var(--text);
-
-    overflow-x:hidden;
-
-    position:relative;
-
-}
-
-/* ===================================================
-   BACKGROUND
-=================================================== */
-
-body::before{
-
-    content:"";
-
-    position:fixed;
-
-    inset:0;
-
-    background:
-
-    radial-gradient(circle at 20% 20%,rgba(59,130,246,.12),transparent 30%),
-
-    radial-gradient(circle at 80% 10%,rgba(99,102,241,.10),transparent 30%),
-
-    radial-gradient(circle at 50% 90%,rgba(168,85,247,.08),transparent 40%);
-
-    z-index:-2;
-
-}
-
-body::after{
-
-    content:"";
-
-    position:fixed;
-
-    inset:0;
-
-    background-image:
-
-    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
-
-    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
-
-    background-size:60px 60px;
-
-    z-index:-1;
-
-}
-
-/* ===================================================
-   NAVBAR
-=================================================== */
-
-.navbar-glass{
-
-    background:rgba(9,9,11,.55);
-
-    -webkit-backdrop-filter:blur(22px);
-    backdrop-filter:blur(22px);
-
-    border-bottom:1px solid rgba(255,255,255,.05);
-
-}
-
-/* ===================================================
-   GLASS
-=================================================== */
-
-.glass{
-
-    background:rgba(255,255,255,.05);
-
-    -webkit-backdrop-filter:blur(24px);
-    backdrop-filter:blur(24px);
-
-    border:1px solid rgba(255,255,255,.08);
-
-}
-
-.glass-card{
-
-    background:rgba(255,255,255,.05);
-
-    -webkit-backdrop-filter:blur(22px);
-    backdrop-filter:blur(22px);
-
-    border:1px solid rgba(255,255,255,.08);
-
-    border-radius:28px;
-
-    transition:.4s;
-
-}
-
-.glass-card:hover{
-
-    transform:translateY(-8px);
-
-    border-color:rgba(99,102,241,.35);
-
-    box-shadow:
-
-    0 0 80px rgba(99,102,241,.18);
-
-}
-
-/* ===================================================
-   BUTTON
-=================================================== */
-
-.btn-primary{
-
-    background:linear-gradient(135deg,#4F46E5,#3B82F6);
-
-    color:white;
-
-    padding:16px 34px;
-
-    border-radius:16px;
-
-    transition:.35s;
-
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-}
-
-.btn-primary:hover{
-
-    transform:translateY(-3px);
-
-    box-shadow:
-
-    0 15px 40px rgba(59,130,246,.35);
-
-}
-
-.btn-secondary{
-
-    background:rgba(255,255,255,.05);
-
-    border:1px solid rgba(255,255,255,.08);
-
-    color:white;
-
-    padding:16px 34px;
-
-    border-radius:16px;
-
-    transition:.35s;
-
-}
-
-.btn-secondary:hover{
-
-    background:rgba(255,255,255,.08);
-
-}
-
-.btn-light{
-
-    background:white;
-
-    color:#111827;
-
-    padding:16px 34px;
-
-    border-radius:16px;
-
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-weight:700;
-
-    transition:.35s;
-
-}
-
-.btn-light:hover{
-
-    transform:translateY(-3px);
-
-    background:#F8FAFC;
-
-    box-shadow:
-
-    0 15px 40px rgba(255,255,255,.15);
-
-}
-/* ===================================================
-   TEXT
-=================================================== */
-
-.gradient-text{
-
-    background:linear-gradient(
-        90deg,
-        #60A5FA,
-        #818CF8,
-        #A78BFA
-    );
-
-    background-clip:text;
-    -webkit-background-clip:text;
-
-    color:transparent;
-
-}
-
-.section-title{
-
-    font-size:3rem;
-
-    font-weight:800;
-
-}
-
-.section-subtitle{
-
-    color:var(--muted);
-
-    line-height:1.8;
-
-}
-
-/* ===================================================
-   GLOW
-=================================================== */
-
-.glow{
-
-    box-shadow:
-
-    0 0 80px rgba(99,102,241,.25);
-
-}
-
-.glow{
-
-    animation:glowPulse 3s ease infinite;
-
-}
-
-.blur-circle{
-
-    position:absolute;
-
-    width:500px;
-
-    height:500px;
-
-    border-radius:9999px;
-
-    filter:blur(120px);
-
-    opacity:.25;
-
-    pointer-events:none;
-
-}
-
-/* ===================================================
-   HERO
-=================================================== */
-
-.hero-title{
-
-    opacity:1;
-
-}
-
-.hero-text{
-
-    opacity:1;
-
-}
-
-.hero-image{
-
-    opacity:1;
-
-}
-.hero-dashboard{
-    width:100%;
-    height:650px;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
-}
-
-#robot3d{
-    width:100%;
-    height:100%;
-}
-
-/* ===================================================
-   CARD
-=================================================== */
-
-.card-hover{
-
-    transition:.35s;
-
-}
-
-.card-hover:hover{
-
-    transform:translateY(-8px);
-
-}
-
-/* ===================================================
-   REVEAL
-=================================================== */
-
-.reveal{
-
-    opacity:0;
-
-    transform:translateY(60px);
-
-}
-
-.reveal-left{
-
-    opacity:0;
-
-    transform:translateX(-60px);
-
-}
-
-.reveal-right{
-
-    opacity:0;
-
-    transform:translateX(60px);
-
-}
-
-/* ===================================================
-   FLOATING
-=================================================== */
-
-@keyframes floating{
-
-    0%{
-
-        transform:translateY(0px);
-
-    }
-
-    50%{
-
-        transform:translateY(-15px);
-
-    }
-
-    100%{
-
-        transform:translateY(0px);
-
-    }
-
-}
-
-.floating{
-
-    animation:floating 5s ease-in-out infinite;
-
-}
-
-/* ===================================================
-   SCROLLBAR
-=================================================== */
-
-::-webkit-scrollbar{
-
-    width:10px;
-
-}
-
-::-webkit-scrollbar-thumb{
-
-    background:#3B82F6;
-
-    border-radius:999px;
-
-}
-
-::-webkit-scrollbar-track{
-
-    background:#09090B;
-
-}
-
-.hero-image{
-
-    transform-style:preserve-3d;
-
-    perspective:1200px;
-
-}
-
-.hero-image:hover{
-
-    transform:
-        rotateX(6deg)
-        rotateY(-6deg)
-        scale(1.03);
-
-}
-@keyframes glowPulse{
-
-    0%{
-
-        box-shadow:
-        0 0 30px rgba(99,102,241,.20);
-
-    }
-
-    50%{
-
-        box-shadow:
-        0 0 90px rgba(99,102,241,.45);
-
-    }
-
-    100%{
-
-        box-shadow:
-        0 0 30px rgba(99,102,241,.20);
-
-    }
-
-}
-
-#robot3d{
-    position:relative;
-    isolation:isolate;
-}
-
-#robot3d::before{
-
-    content:"";
-
-    position:absolute;
-
-    inset:18%;
-
-    pointer-events:none;
-
-    border-radius:50%;
-
-    background:
-        radial-gradient(circle,
-            rgba(79,124,255,.12) 0%,
-            rgba(99,102,241,.07) 35%,
-            rgba(168,85,247,.03) 60%,
-            transparent 80%
-        );
-
-    filter:blur(90px);
-
-    animation:robotGlow 6s ease-in-out infinite;
-
-    z-index:-1;
-}
-
-
-@keyframes robotGlow{
-
-    0%{
-        opacity:.45;
-        transform:scale(1);
-    }
-
-    50%{
-        opacity:.7;
-        transform:scale(1.06);
-    }
-
-    100%{
-        opacity:.45;
-        transform:scale(1);
-    }
-
-}
-
-/* SaaS Page Transition */
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 220ms;
-}
-
-
-::view-transition-old(root) {
-    animation: fade-out 220ms ease forwards;
-}
-
-
-::view-transition-new(root) {
-    animation: fade-in 220ms ease forwards;
-}
-
-
-@keyframes fade-out {
-
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
-
-}
-
-
-@keyframes fade-in {
-
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-
-}
-# Opened Files
-## File Name
-resources\views\auth\login.blade.php
-## File Content
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
 
 # Opened Files
 ## File Name
-resources\views\auth\reset-password.blade.php
+README.md
 ## File Content
-<x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-        <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+## About Laravel
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
+## Learning Laravel
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+
+## Agentic Development
+
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+
+```bash
+composer require laravel/boost --dev
+
+php artisan boost:install
+```
+
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+
+## Contributing
+
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
 # Opened Files
 ## File Name
@@ -852,4 +321,36 @@ resources\views\auth\forgot-password.blade.php
         </div>
     </form>
 </x-guest-layout>
+
+# Opened Files
+## File Name
+package.json
+## File Content
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.2",
+        "@tailwindcss/vite": "^4.0.0",
+        "alpinejs": "^3.4.2",
+        "autoprefixer": "^10.4.2",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^3.1",
+        "postcss": "^8.4.31",
+        "tailwindcss": "^3.1.0",
+        "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "chart.js": "^4.5.1",
+        "gsap": "^3.15.0",
+        "lenis": "^1.3.25",
+        "lucide": "^1.23.0",
+        "three": "^0.185.1"
+    }
+}
 
