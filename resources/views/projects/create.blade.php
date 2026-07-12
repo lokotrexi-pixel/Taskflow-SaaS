@@ -1,51 +1,97 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Project</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<x-app-layout>
 
-<body class="bg-light">
+<div class="max-w-4xl mx-auto py-10">
 
-<div class="container mt-4">
+    <div class="mb-8">
 
-    <h2>➕ Create Project</h2>
+        <h1 class="text-3xl font-bold text-white">
+            ➕ Create Project
+        </h1>
 
-    <div class="card shadow-sm mt-3">
-        <div class="card-body">
+        <p class="text-gray-400 mt-2">
+            Create a new project for your workspace.
+        </p>
 
-            <form method="POST" action="{{ route('projects.store') }}">
-                @csrf
+    </div>
 
-        
+    <form
+        method="POST"
+        action="{{ route('projects.store') }}"
+        class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8">
 
-                <div class="mb-3">
-                    <label>Name</label>
-                    <input type="text" name="name" class="form-control">
-                </div>
+        @csrf
 
-                <div class="mb-3">
-                    <label>Description</label>
-                    <textarea name="description" class="form-control"></textarea>
-                </div>
+        <div class="mb-6">
 
-                <div class="mb-3">
-                    <label>Status</label>
-                    <select name="status" class="form-control">
-                        <option value="active">Active</option>
-                        <option value="archived">Archived</option>
-                    </select>
-                </div>
+            <label class="block text-gray-300 mb-2">
+                Project Name
+            </label>
 
-                <button class="btn btn-primary">Save</button>
-                <a href="/projects" class="btn btn-secondary">Cancel</a>
-
-            </form>
+            <input
+                type="text"
+                name="name"
+                value="{{ old('name') }}"
+                required
+                class="w-full bg-[#0F172A] border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-indigo-500 outline-none">
 
         </div>
-    </div>
+
+        <div class="mb-6">
+
+            <label class="block text-gray-300 mb-2">
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                rows="5"
+                class="w-full bg-[#0F172A] border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-indigo-500 outline-none">{{ old('description') }}</textarea>
+
+        </div>
+
+        <div class="mb-8">
+
+            <label class="block text-gray-300 mb-2">
+                Status
+            </label>
+
+            <select
+                name="status"
+                class="w-full bg-[#0F172A] border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-indigo-500 outline-none">
+
+                <option value="active">
+                    Active
+                </option>
+
+                <option value="archived">
+                    Archived
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="flex gap-3">
+
+            <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
+
+                🚀 Create Project
+
+            </button>
+
+            <a href="{{ route('projects.index') }}"
+               class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
 
 </div>
 
-</body>
-</html>
+</x-app-layout>

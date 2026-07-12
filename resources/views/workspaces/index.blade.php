@@ -2,79 +2,65 @@
 
 <div class="max-w-7xl mx-auto py-10">
 
+    {{-- Header --}}
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
 
-    <!-- HEADER -->
+        <div>
+            <h1 class="text-3xl font-bold text-white">
+                Workspaces
+            </h1>
 
-    <div class="flex justify-between items-center mb-6">
+            <p class="text-gray-400 mt-1">
+                Manage all your workspaces.
+            </p>
+        </div>
 
-    <div>
-        <h1 class="text-2xl font-bold text-gray-800">
-            Workspaces
-        </h1>
+        <div class="flex gap-3">
 
-        <p class="text-gray-500">
-            Manage all your workspaces.
-        </p>
-    </div>
+            <a href="{{ route('dashboard') }}"
+               class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
 
+                ← Dashboard
 
-    <div class="flex gap-3">
+            </a>
 
-        <a href="{{ route('dashboard') }}"
-           class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+            <a href="{{ route('workspaces.create') }}"
+               class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
 
-            ← Dashboard
+                + New Workspace
 
-        </a>
+            </a>
 
-
-        <a href="{{ route('workspaces.create') }}"
-           class="px-4 py-2 bg-blue-600 text-white rounded-lg">
-
-            + New Workspace
-
-        </a>
+        </div>
 
     </div>
 
-</div>
-
-
-
-
-    <!-- TABLE -->
-
-    <div class="bg-white shadow rounded-xl overflow-hidden">
-
+    {{-- Table --}}
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl">
 
         <table class="w-full">
 
-
-            <thead class="bg-gray-100">
+            <thead class="bg-white/5 border-b border-gray-700">
 
                 <tr>
 
-                    <th class="text-left px-6 py-3">
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
                         Name
                     </th>
 
-
-                    <th class="text-left px-6 py-3">
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
                         Description
                     </th>
 
-
-                    <th class="text-left px-6 py-3">
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
                         Plan
                     </th>
 
-
-                    <th class="text-left px-6 py-3">
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
                         Created
                     </th>
 
-
-                    <th class="text-left px-6 py-3">
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
                         Action
                     </th>
 
@@ -82,186 +68,120 @@
 
             </thead>
 
-
-
             <tbody>
-
 
             @forelse($workspaces as $workspace)
 
+                <tr class="border-t border-gray-700 hover:bg-white/5 transition">
 
-                <tr class="border-t">
-
-
-                    <td class="px-6 py-3 font-semibold">
-
-
+                    <td class="px-6 py-4 font-semibold text-white">
                         {{ $workspace->name }}
-
-
                     </td>
 
-
-
-                    <td class="px-6 py-3 text-gray-600">
-
-
+                    <td class="px-6 py-4 text-gray-400">
                         {{ $workspace->description ?? '-' }}
-
-
                     </td>
 
-
-
-
-                    <!-- PLAN STATUS -->
-
-                    <td class="px-6 py-3">
-
+                    <td class="px-6 py-4">
 
                         @if($workspace->is_premium)
 
                             @if(auth()->user()->is_premium)
 
-    <span class="px-3 py-1 rounded-full text-xs bg-indigo-100 text-indigo-700">
+                                <span class="px-3 py-1 rounded-full text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                                    ⭐ Premium
+                                </span>
 
-        ⭐ Premium
+                            @else
 
-    </span>
+                                <span class="px-3 py-1 rounded-full text-xs bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
+                                    🔒 Locked
+                                </span>
 
-@else
-
-    <span class="px-3 py-1 rounded-full text-xs bg-yellow-100 text-yellow-700">
-
-        🔒 Locked
-
-    </span>
-
-@endif
-
+                            @endif
 
                         @else
 
-
-                            <span class="px-3 py-1 rounded-full text-xs bg-green-100 text-green-700">
-
+                            <span class="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-300 border border-green-500/30">
                                 Basic
-
                             </span>
-
 
                         @endif
 
-
                     </td>
 
-
-
-
-
-                    <td class="px-6 py-3 text-gray-500">
-
-
+                    <td class="px-6 py-4 text-gray-400">
                         {{ $workspace->created_at->format('d M Y') }}
-
-
                     </td>
 
-
-
-
-                    <td class="px-6 py-3">
-
+                    <td class="px-6 py-4">
 
                         @if($workspace->is_premium && !auth()->user()->is_premium)
 
-
                             <a href="{{ route('pricing.index') }}"
-                               class="text-yellow-600 font-semibold">
+                               class="text-yellow-400 hover:text-yellow-300 font-semibold">
 
                                 🔒 Upgrade
 
                             </a>
 
-
                         @else
 
-
-
-                            <div class="flex gap-3">
-
+                            <div class="flex items-center gap-2">
 
                                 <a href="{{ route('workspaces.edit', $workspace->id) }}"
-                                   class="text-blue-600">
+                                   class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition">
 
                                     Edit
 
                                 </a>
 
-
-
                                 <form method="POST"
                                       action="{{ route('workspaces.destroy', $workspace->id) }}">
 
                                     @csrf
-
                                     @method('DELETE')
 
-
-                                    <button class="text-red-600"
-                                            onclick="return confirm('Delete workspace?')">
+                                    <button
+                                        type="submit"
+                                        onclick="return confirm('Delete workspace?')"
+                                        class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 transition">
 
                                         Delete
 
                                     </button>
 
-
                                 </form>
-
 
                             </div>
 
-
                         @endif
-
 
                     </td>
 
-
-
                 </tr>
 
-
-
             @empty
-
 
                 <tr>
 
                     <td colspan="5"
-                        class="text-center py-10 text-gray-500">
+                        class="py-10 text-center text-gray-400">
 
-                        No workspace found
+                        No workspace found.
 
                     </td>
 
                 </tr>
 
-
             @endforelse
-
-
 
             </tbody>
 
-
         </table>
-
 
     </div>
 
-
 </div>
-
 
 </x-app-layout>

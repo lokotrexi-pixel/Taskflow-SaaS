@@ -4,53 +4,57 @@
 <head>
 
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TaskFlow SaaS</title>
+    <title>TaskFlow | Modern Project Management</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite([
+        'resources/css/app.css',
+        'resources/js/app.js',
+    ])
 
 </head>
 
-<body class="bg-slate-50 text-gray-800 scroll-smooth">
+<body class="bg-[#09090B] text-slate-100 scroll-smooth">
 
 <!-- ================= NAVBAR ================= -->
 
-<nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-lg border-b border-gray-200 z-50">
+<nav class="navbar-glass fixed top-0 left-0 w-full z-50">
 
     <div class="max-w-7xl mx-auto px-6">
 
         <div class="h-20 flex items-center justify-between">
 
-            <a href="/" class="text-3xl font-extrabold text-blue-600">
+            <a href="/" class="text-3xl font-extrabold gradient-text">
                 TaskFlow
             </a>
 
             <div class="hidden lg:flex items-center gap-8 font-medium">
 
-                <a href="#features" class="hover:text-blue-600 transition">
+                <a href="#features" class="text-slate-300 hover:text-white transition">
                     Features
                 </a>
 
-                <a href="#workflow" class="hover:text-blue-600 transition">
+                <a href="#workflow" class="text-slate-300 hover:text-white transition">
                     Workflow
                 </a>
 
-                <a href="#pricing" class="hover:text-blue-600 transition">
+                <a href="#pricing" class="text-slate-300 hover:text-white transition">
                     Pricing
                 </a>
 
-                <a href="#about" class="hover:text-blue-600 transition">
+                <a href="#about" class="text-slate-300 hover:text-white transition">
                     About
                 </a>
 
                 <a href="{{ route('login') }}"
-                    class="hover:text-blue-600 transition">
+                       class="text-slate-300 hover:text-white transition">
                     Login
                 </a>
 
                 <a href="{{ route('register') }}"
-                    class="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition shadow-lg">
+                    class="btn-primary">
 
                     Get Started
 
@@ -66,7 +70,10 @@
 
 <!-- ================= HERO ================= -->
 
-<section class="pt-40 pb-28 overflow-hidden">
+<section class="pt-40 pb-32 overflow-hidden relative">
+    <div class="blur-circle bg-blue-500 top-0 left-0"></div>
+
+<div class="blur-circle bg-indigo-500 bottom-0 right-0"></div>
 
     <div class="max-w-7xl mx-auto px-6">
 
@@ -77,18 +84,18 @@
             <div>
 
                 <span
-                    class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-5 py-2 rounded-full font-semibold">
+class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-blue-300 font-semibold">
 
                     🚀 Modern SaaS Project Management
 
                 </span>
 
-                <h1 class="text-6xl font-extrabold leading-tight mt-8">
+                <h1 class="hero-title text-6xl lg:text-7xl font-extrabold leading-tight">
 
                     Organize your
 
                     <span
-                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                         class="gradient-text">
 
                         Workspace,
 
@@ -100,7 +107,7 @@
 
                 </h1>
 
-                <p class="mt-8 text-xl leading-9 text-gray-600">
+                <p class="hero-text mt-8 text-xl leading-9 text-slate-400">
 
                     TaskFlow helps students, freelancers and teams
                     manage projects, deadlines and daily work with
@@ -111,14 +118,14 @@
                 <div class="flex gap-5 mt-12">
 
                     <a href="{{ route('register') }}"
-                        class="bg-blue-600 hover:bg-blue-700 transition text-white px-8 py-4 rounded-xl font-semibold shadow-lg">
+class="btn-primary">
 
                         Get Started
 
                     </a>
 
                     <a href="#pricing"
-                        class="border border-gray-300 hover:bg-white px-8 py-4 rounded-xl font-semibold transition">
+class="btn-secondary">
 
                         View Pricing
 
@@ -129,149 +136,22 @@
             </div>
 
             <!-- RIGHT -->
+<div>
 
-            <div>
+    <div class="hero-image hero-dashboard">
 
-                <div
-                    class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+    <div id="robot3d"></div>
 
-                    <div class="flex justify-between items-center mb-8">
+</div>
 
-                        <h2 class="text-2xl font-bold">
+</div>
 
-                            Dashboard Preview
 
-                        </h2>
-
-                        <span
-                            class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
-
-                            Live Demo
-
-                        </span>
-
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-5">
-
-                        <div
-                            class="bg-blue-50 rounded-2xl p-6 hover:scale-105 transition">
-
-                            <p class="text-gray-500">
-
-                                Workspace
-
-                            </p>
-
-                            <h3 id="workspaceCount"
-                                class="text-5xl font-bold mt-3 text-blue-600">
-
-                                0
-
-                            </h3>
-
-                        </div>
-
-                        <div
-                            class="bg-green-50 rounded-2xl p-6 hover:scale-105 transition">
-
-                            <p class="text-gray-500">
-
-                                Projects
-
-                            </p>
-
-                            <h3 id="projectCount"
-                                class="text-5xl font-bold mt-3 text-green-600">
-
-                                0
-
-                            </h3>
-
-                        </div>
-
-                        <div
-                            class="bg-yellow-50 rounded-2xl p-6 hover:scale-105 transition">
-
-                            <p class="text-gray-500">
-
-                                Tasks
-
-                            </p>
-
-                            <h3 id="taskCount"
-                                class="text-5xl font-bold mt-3 text-yellow-600">
-
-                                0
-
-                            </h3>
-
-                        </div>
-
-                        <div
-                            class="bg-purple-50 rounded-2xl p-6 hover:scale-105 transition">
-
-                            <p class="text-gray-500">
-
-                                Completed
-
-                            </p>
-
-                            <h3 id="doneCount"
-                                class="text-5xl font-bold mt-3 text-purple-600">
-
-                                0
-
-                            </h3>
-
-                        </div>
-
-                    </div>
-
-                    <div class="mt-10">
-
-                        <div
-                            class="flex justify-between font-semibold mb-3">
-
-                            <span>
-
-                                Project Progress
-
-                            </span>
-
-                            <span id="progressText">
-
-                                0%
-
-                            </span>
-
-                        </div>
-
-                        <div
-                            class="h-4 bg-gray-200 rounded-full overflow-hidden">
-
-                            <div id="progressBar"
-                                class="bg-gradient-to-r from-blue-600 to-indigo-600 h-4 rounded-full"
-                                style="width:0%">
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
 
 </section>
 <!-- ================= FEATURES ================= -->
 
-<section id="features" class="py-28 bg-white">
+<section id="features" class="py-32">
 
     <div class="max-w-7xl mx-auto px-6">
 
@@ -283,13 +163,13 @@
 
             </span>
 
-            <h2 class="text-5xl font-extrabold mt-5">
+            <h2 class="section-title mt-5">
 
                 Everything you need to stay productive
 
             </h2>
 
-            <p class="text-gray-500 text-xl mt-6 max-w-3xl mx-auto leading-9">
+            <p class="section-subtitle text-xl mt-6 max-w-3xl mx-auto leading-9">
 
                 Organize your academic, freelance and personal work
                 with a clean and modern workspace.
@@ -302,13 +182,13 @@
 
             <!-- Workspace -->
 
-            <div class="group bg-slate-50 rounded-3xl border p-10 hover:-translate-y-3 hover:shadow-2xl transition duration-500">
+            <div class="glass-card card-hover reveal p-10">
 
-                <div class="w-20 h-20 rounded-3xl bg-blue-100 flex items-center justify-center text-5xl">
+                <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
-                    📁
+    📁
 
-                </div>
+</div>
 
                 <h3 class="text-3xl font-bold mt-8">
 
@@ -316,7 +196,7 @@
 
                 </h3>
 
-                <p class="text-gray-600 leading-8 mt-5">
+                <p class="text-slate-300 leading-8 mt-5">
 
                     Separate your activities into different workspaces
                     such as College, Freelance, Personal or Organization.
@@ -327,13 +207,13 @@
 
             <!-- Project -->
 
-            <div class="group bg-slate-50 rounded-3xl border p-10 hover:-translate-y-3 hover:shadow-2xl transition duration-500">
+            <div class="glass-card card-hover reveal p-10">
 
-                <div class="w-20 h-20 rounded-3xl bg-green-100 flex items-center justify-center text-5xl">
+                <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
-                    📂
+    📂
 
-                </div>
+</div>
 
                 <h3 class="text-3xl font-bold mt-8">
 
@@ -341,7 +221,7 @@
 
                 </h3>
 
-                <p class="text-gray-600 leading-8 mt-5">
+                <p class="text-slate-300 leading-8 mt-5">
 
                     Every workspace contains multiple projects with
                     Active and Archived status management.
@@ -350,30 +230,30 @@
 
             </div>
 
-            <!-- Task -->
+<!-- Task -->
 
-            <div class="group bg-slate-50 rounded-3xl border p-10 hover:-translate-y-3 hover:shadow-2xl transition duration-500">
+<div class="glass-card card-hover reveal p-10">
 
-                <div class="w-20 h-20 rounded-3xl bg-purple-100 flex items-center justify-center text-5xl">
+    <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
-                    ✅
+        ✅
 
-                </div>
+    </div>
 
-                <h3 class="text-3xl font-bold mt-8">
+    <h3 class="text-3xl font-bold mt-8">
 
-                    Task
+        Task
 
-                </h3>
+    </h3>
 
-                <p class="text-gray-600 leading-8 mt-5">
+    <p class="text-slate-300 leading-8 mt-5">
 
-                    Track every task with deadlines,
-                    Todo, Doing and Done status.
+        Track every task with deadlines,
+        Todo, Doing and Done status.
 
-                </p>
+    </p>
 
-            </div>
+</div>
 
         </div>
 
@@ -383,7 +263,7 @@
 
 <!-- ================= WORKFLOW ================= -->
 
-<section id="workflow" class="py-28 bg-gradient-to-b from-slate-50 to-white">
+<section id="workflow" class="py-32">
 
     <div class="max-w-7xl mx-auto px-6">
 
@@ -395,13 +275,13 @@
 
             </span>
 
-            <h2 class="text-5xl font-extrabold mt-5">
+            <h2 class="section-title mt-5">
 
                 How TaskFlow Works
 
             </h2>
 
-            <p class="text-xl text-gray-500 mt-5">
+            <p class="section-subtitle mt-5">
 
                 Complete your work in three simple steps.
 
@@ -411,11 +291,11 @@
 
         <div class="relative grid lg:grid-cols-3 gap-10">
 
-            <div class="hidden lg:block absolute top-14 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-blue-100"></div>
+           <div class="hidden lg:block absolute top-14 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-white/10"></div>
 
             <!-- STEP 1 -->
 
-            <div class="relative bg-white rounded-3xl shadow-xl p-10 border text-center hover:-translate-y-2 transition">
+            <div class="glass-card reveal p-10 text-center">
 
                 <div class="mx-auto w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold shadow-xl">
 
@@ -429,7 +309,7 @@
 
                 </h3>
 
-                <p class="text-gray-600 mt-6 leading-8">
+                <p class="text-slate-300 mt-6 leading-8">
 
                     Example:
 
@@ -443,7 +323,7 @@
 
             <!-- STEP 2 -->
 
-            <div class="relative bg-white rounded-3xl shadow-xl p-10 border text-center hover:-translate-y-2 transition">
+            <div class="glass-card reveal p-10 text-center">
 
                 <div class="mx-auto w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold shadow-xl">
 
@@ -457,7 +337,7 @@
 
                 </h3>
 
-                <p class="text-gray-600 mt-6 leading-8">
+                <p class="text-slate-300 mt-6 leading-8">
 
                     Example:
 
@@ -471,7 +351,7 @@
 
             <!-- STEP 3 -->
 
-            <div class="relative bg-white rounded-3xl shadow-xl p-10 border text-center hover:-translate-y-2 transition">
+            <div class="glass-card reveal p-10 text-center">
 
                 <div class="mx-auto w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold shadow-xl">
 
@@ -485,25 +365,13 @@
 
                 </h3>
 
-                <p class="text-gray-600 mt-6 leading-8">
+                <p class="text-slate-300 mt-6 leading-8">
 
-                    ERD
-
-                    <br>
-
-                    UI Design
+                    Example:
 
                     <br>
 
-                    CRUD
-
-                    <br>
-
-                    Testing
-
-                    <br>
-
-                    Presentation
+                    <strong>Presentation</strong>
 
                 </p>
 
@@ -516,7 +384,7 @@
 </section>
 <!-- ================= PRICING ================= -->
 
-<section id="pricing" class="py-28 bg-white">
+<section id="pricing" class="py-32">
 
     <div class="max-w-7xl mx-auto px-6">
 
@@ -526,11 +394,11 @@
                 Pricing
             </span>
 
-            <h2 class="text-5xl font-extrabold mt-5">
+            <h2 class="section-title mt-5">
                 Choose Your Plan
             </h2>
 
-            <p class="text-xl text-gray-500 mt-5">
+            <p class="section-subtitle mt-5">
                 Start free today and upgrade anytime.
             </p>
 
@@ -540,15 +408,17 @@
 
             <!-- BASIC -->
 
-            <div class="rounded-3xl border bg-white shadow-lg p-10 hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+            <div class="glass-card reveal p-10">
 
                 <h3 class="text-3xl font-bold">
                     Basic
                 </h3>
 
-                <p class="text-gray-500 mt-3">
-                    Perfect for students and personal projects.
-                </p>
+                <p class="text-slate-300 mt-3">
+
+    Perfect for students and personal projects.
+
+</p>
 
                 <div class="mt-8">
 
@@ -566,14 +436,16 @@
 
                     <li>✅ 5 Tasks</li>
 
-                    <li>✅ Dashboard</li>
+                    <li>✅ Workspace Management</li>
 
-                    <li>✅ CRUD Management</li>
+                    <li>✅ Project &amp; Task Management</li>
+
+                    <li>✅ Dashboard Overview</li>
 
                 </ul>
 
                 <a href="{{ route('register') }}"
-                   class="block mt-10 bg-blue-600 text-center text-white py-4 rounded-xl font-semibold hover:bg-blue-700 transition">
+                   class="btn-primary w-full mt-10">
 
                     Get Started
 
@@ -583,7 +455,7 @@
 
             <!-- PREMIUM -->
 
-            <div class="rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-2xl p-10 relative hover:scale-105 transition duration-300">
+            <div class="reveal rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-2xl p-10 relative hover:scale-105 transition duration-300">
 
                 <span class="absolute top-5 right-5 bg-yellow-300 text-black px-4 py-1 rounded-full text-sm font-bold">
                     MOST POPULAR
@@ -611,20 +483,26 @@
 
                 <ul class="space-y-5 mt-10 text-lg">
 
-                    <li>🚀 Unlimited Workspaces</li>
+               <li>🚀 Unlimited Workspaces</li>
 
-                    <li>🚀 Unlimited Projects</li>
+    <li>🚀 Unlimited Projects</li>
 
-                    <li>🚀 Unlimited Tasks</li>
+    <li>🚀 Unlimited Tasks</li>
 
-                    <li>🚀 Priority Support</li>
+    <li>📊 Advanced Analytics</li>
 
-                    <li>🚀 Lifetime Updates</li>
+    <li>🕒 Activity Timeline</li>
+
+    <li>🔍 Advanced Search &amp; Filter</li>
+
+    <li>📅 Calendar View</li>
+    
+    <li>📄 Export PDF</li>
 
                 </ul>
 
                 <a href="{{ route('register') }}"
-                   class="block mt-10 bg-white text-blue-700 text-center py-4 rounded-xl font-semibold hover:bg-gray-100 transition">
+                   class="btn-light w-full mt-10">
 
                     Upgrade Now
 
@@ -640,16 +518,17 @@
 
 <!-- ================= CTA ================= -->
 
-<section id="about" class="py-28 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700">
-    <div class="max-w-5xl mx-auto px-6 text-center text-white">
+<section id="about" class="py-32">
+    
+<div class="glass-card max-w-5xl mx-auto px-10 py-16 text-center">
 
-        <h2 class="text-5xl font-extrabold">
+        <h2 class="section-title">
 
     Ready to organize your work?
 
 </h2>
 
-<p class="text-xl text-blue-100 mt-6 leading-9 max-w-3xl mx-auto">
+<p class="text-slate-300 mt-6 leading-9 max-w-3xl mx-auto">
 
     TaskFlow is a modern Project Management SaaS built with
     Laravel 12, Tailwind CSS, and MySQL.
@@ -661,7 +540,7 @@
 </p>
 
 <a href="{{ route('register') }}"
-    class="inline-block mt-10 bg-white text-blue-700 px-10 py-4 rounded-xl font-bold hover:scale-105 transition">
+   class="btn-primary mt-10 inline-block">
 
     Get Started Free
 
@@ -672,7 +551,8 @@
 
 <!-- ================= FOOTER ================= -->
 
-<footer id="footer" class="bg-gray-900 text-gray-300">
+<footer id="footer"
+class="border-t border-white/5 bg-transparent text-slate-400">
 
     <div class="max-w-7xl mx-auto px-6 py-16">
 
@@ -680,7 +560,7 @@
 
             <div>
 
-                <h2 class="text-3xl font-bold text-white">
+                <h2 class="text-3xl font-bold gradient-text">
 
                     TaskFlow
 
@@ -741,7 +621,7 @@
 
         </div>
 
-        <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+        <div class="border-t border-white/10 mt-12 pt-8 text-center">
 
             © {{ date('Y') }} TaskFlow SaaS. All Rights Reserved.
 
@@ -750,60 +630,7 @@
     </div>
 
 </footer>
-<script>
 
-function animateValue(id, max){
-
-    let element = document.getElementById(id);
-
-    let value = 0;
-
-    let direction = 1;
-
-    setInterval(() => {
-
-        value += direction;
-
-        element.innerText = value;
-
-        if(value >= max){
-            direction = -1;
-        }
-
-        if(value <= 0){
-            direction = 1;
-        }
-
-    }, 60);
-
-}
-
-animateValue("workspaceCount",4);
-animateValue("projectCount",15);
-animateValue("taskCount",48);
-animateValue("doneCount",36);
-
-let progress = 0;
-let progressDirection = 1;
-
-setInterval(() => {
-
-    progress += progressDirection;
-
-    document.getElementById("progressText").innerText = progress + "%";
-    document.getElementById("progressBar").style.width = progress + "%";
-
-    if(progress >= 100){
-        progressDirection = -1;
-    }
-
-    if(progress <= 0){
-        progressDirection = 1;
-    }
-
-}, 40);
-
-</script>
 
 </body>
 </html>

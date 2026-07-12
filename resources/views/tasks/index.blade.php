@@ -2,30 +2,32 @@
 
 <div class="max-w-7xl mx-auto py-10">
 
-    <!-- HEADER -->
-    <div class="flex justify-between items-center mb-6">
+    {{-- Header --}}
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
 
         <div>
-            <h1 class="text-2xl font-bold text-gray-800">
+
+            <h1 class="text-3xl font-bold text-white">
                 📝 Task List
             </h1>
 
-            <p class="text-gray-500">
+            <p class="text-gray-400 mt-1">
                 Manage all your tasks.
             </p>
+
         </div>
 
         <div class="flex gap-3">
 
             <a href="{{ route('dashboard') }}"
-               class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+               class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
 
                 ← Dashboard
 
             </a>
 
             <a href="{{ route('tasks.create') }}"
-               class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+               class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
 
                 + Create Task
 
@@ -35,10 +37,10 @@
 
     </div>
 
-
+    {{-- Success --}}
     @if(session('success'))
 
-        <div class="mb-6 rounded-lg bg-green-100 border border-green-300 text-green-700 px-4 py-3">
+        <div class="mb-6 rounded-xl bg-green-500/20 border border-green-500/30 text-green-300 px-5 py-4">
 
             {{ session('success') }}
 
@@ -46,146 +48,129 @@
 
     @endif
 
-@if(Auth::user()->is_premium)
+    {{-- Premium Filter --}}
+    @if(Auth::user()->is_premium)
 
-<form method="GET" action="{{ route('tasks.index') }}" class="mb-6">
+    <form method="GET"
+          action="{{ route('tasks.index') }}"
+          class="mb-8">
 
-    <div class="grid md:grid-cols-4 gap-4">
+        <div class="grid md:grid-cols-4 gap-4">
 
-        <input
-            type="text"
-            name="search"
-            value="{{ request('search') }}"
-            placeholder="Search task..."
-            class="border rounded-lg px-4 py-2">
+            <input
+                type="text"
+                name="search"
+                value="{{ request('search') }}"
+                placeholder="Search task..."
+                class="bg-[#111827]/80 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-indigo-500">
 
+            <select
+                name="status"
+                class="bg-[#111827]/80 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500">
 
-        <select
-            name="status"
-            class="border rounded-lg px-4 py-2">
+                <option value="">All Status</option>
 
-            <option value="">
-                All Status
-            </option>
-
-            <option value="todo"
-            {{ request('status') == 'todo' ? 'selected' : '' }}>
-                Todo
-            </option>
-
-            <option value="doing"
-            {{ request('status') == 'doing' ? 'selected' : '' }}>
-                In Progress
-            </option>
-
-            <option value="done"
-            {{ request('status') == 'done' ? 'selected' : '' }}>
-                Done
-            </option>
-
-        </select>
-
-
-        <select
-            name="project"
-            class="border rounded-lg px-4 py-2">
-
-            <option value="">
-                All Projects
-            </option>
-
-
-            @foreach($projects as $project)
-
-                <option
-                    value="{{ $project->id }}"
-                    {{ request('project') == $project->id ? 'selected' : '' }}>
-
-                    {{ $project->name }}
-
+                <option value="todo"
+                    {{ request('status') == 'todo' ? 'selected' : '' }}>
+                    Todo
                 </option>
 
-            @endforeach
+                <option value="doing"
+                    {{ request('status') == 'doing' ? 'selected' : '' }}>
+                    In Progress
+                </option>
 
+                <option value="done"
+                    {{ request('status') == 'done' ? 'selected' : '' }}>
+                    Done
+                </option>
 
-        </select>
+            </select>
 
+            <select
+                name="project"
+                class="bg-[#111827]/80 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500">
 
-        <button
-            class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg px-4">
+                <option value="">
+                    All Projects
+                </option>
 
-            🔍 Filter
+                @foreach($projects as $project)
 
-        </button>
+                    <option
+                        value="{{ $project->id }}"
+                        {{ request('project') == $project->id ? 'selected' : '' }}>
 
+                        {{ $project->name }}
 
-    </div>
+                    </option>
 
-</form>
+                @endforeach
 
+            </select>
 
-@else
+            <button
+                class="rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white font-semibold hover:scale-105 transition">
 
+                🔍 Filter
 
-<div class="mb-6 bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-5">
-
-    <div class="flex items-center gap-3">
-
-        <div class="text-2xl">
-            🔒
-        </div>
-
-
-        <div>
-
-            <h3 class="font-bold text-gray-800">
-                Advanced Search & Filter
-            </h3>
-
-
-            <p class="text-gray-600 text-sm">
-                Cari task lebih cepat berdasarkan keyword,
-                status, dan project dengan Premium.
-            </p>
-
+            </button>
 
         </div>
 
+    </form>
+
+    @else
+
+    <div class="mb-8 bg-[#111827]/80 border border-indigo-500/30 rounded-2xl p-6 backdrop-blur-xl">
+
+        <h3 class="text-lg font-bold text-white">
+            🔒 Advanced Search & Filter
+        </h3>
+
+        <p class="text-gray-400 mt-2">
+            Search tasks by keyword, project, and status with Premium.
+        </p>
+
+        <a href="{{ route('pricing.index') }}"
+           class="inline-block mt-5 px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white hover:scale-105 transition">
+
+            ⭐ Upgrade Premium
+
+        </a>
 
     </div>
 
+    @endif
 
-    <a href="{{ route('pricing.index') }}"
-       class="inline-block mt-4 bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700">
+    {{-- Table --}}
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl">
 
-        ⭐ Upgrade Premium
+        <table class="w-full">
 
-    </a>
-
-
-</div>
-
-
-@endif
-
-
-    <div class="bg-white shadow rounded-xl overflow-hidden">
-
-        <table class="min-w-full">
-
-            <thead class="bg-gray-100">
+            <thead class="bg-white/5 border-b border-gray-700">
 
                 <tr>
 
-                    <th class="text-left px-6 py-3">Title</th>
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Title
+                    </th>
 
-                    <th class="text-left px-6 py-3">Project</th>
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Project
+                    </th>
 
-                    <th class="text-left px-6 py-3">Status</th>
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Status
+                    </th>
 
-                    <th class="text-left px-6 py-3">Deadline</th>
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Deadline
+                    </th>
 
-                    <th class="text-left px-6 py-3">Action</th>
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Action
+                    </th>
 
                 </tr>
 
@@ -193,45 +178,53 @@
 
             <tbody>
 
-                @forelse($tasks as $task)
+            @forelse($tasks as $task)
 
-                    <tr class="border-t">
+                <tr class="border-t border-gray-700 hover:bg-white/5 transition">
 
-                        <td class="px-6 py-3 font-semibold">
-                            {{ $task->title }}
-                        </td>
+                    <td class="px-6 py-4 font-semibold text-white">
+                        {{ $task->title }}
+                    </td>
 
-                        <td class="px-6 py-3">
-                            {{ $task->project->name ?? '-' }}
-                        </td>
+                    <td class="px-6 py-4 text-gray-400">
+                        {{ $task->project->name ?? '-' }}
+                    </td>
 
-                        <td class="px-6 py-3">
+                    <td class="px-6 py-4">
 
-    @if($task->status == 'todo')
+                        @if($task->status == 'todo')
 
-        Todo
+                            <span class="px-3 py-1 rounded-full text-xs bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
+                                Todo
+                            </span>
 
-    @elseif($task->status == 'doing')
+                        @elseif($task->status == 'doing')
 
-        In Progress
+                            <span class="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                                In Progress
+                            </span>
 
-    @elseif($task->status == 'done')
+                        @elseif($task->status == 'done')
 
-        Done
+                            <span class="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-300 border border-green-500/30">
+                                Done
+                            </span>
 
-    @else
+                        @else
 
-        {{ $task->status }}
+                            <span class="text-gray-400">
+                                {{ $task->status }}
+                            </span>
 
-    @endif
+                        @endif
 
-</td>
+                    </td>
 
-    <td class="px-6 py-3">
+                    <td class="px-6 py-4">
+                    
+                    @if($task->deadline)
 
-@if($task->deadline)
-
-    <div class="font-medium">
+    <div class="font-medium text-white">
         {{ $task->deadline->format('d M Y') }}
     </div>
 
@@ -242,116 +235,122 @@
 
     @if($deadline->lt($today))
 
-        <span class="inline-block mt-1 px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700">
+        <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs bg-red-500/20 text-red-300 border border-red-500/30">
             🔴 Overdue
         </span>
 
-        <div class="text-xs text-red-600 mt-1">
-            {{ $deadline->diffInDays($today) }} day{{ $deadline->diffInDays($today) > 1 ? 's' : '' }} late
+        <div class="text-xs text-red-400 mt-2">
+            {{ $deadline->diffInDays($today) }}
+            day{{ $deadline->diffInDays($today) > 1 ? 's' : '' }}
+            late
         </div>
 
     @elseif($deadline->equalTo($today))
 
-        <span class="inline-block mt-1 px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700">
+        <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
             🟡 Due Today
         </span>
 
-        <div class="text-xs text-yellow-700 mt-1">
+        <div class="text-xs text-yellow-400 mt-2">
             Finish it today
         </div>
 
     @elseif($deadline->equalTo($today->copy()->addDay()))
 
-        <span class="inline-block mt-1 px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700">
+        <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
             🟡 Due Soon
         </span>
 
-        <div class="text-xs text-yellow-700 mt-1">
+        <div class="text-xs text-yellow-400 mt-2">
             Tomorrow
         </div>
 
     @else
 
-        <span class="inline-block mt-1 px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700">
+        <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-300 border border-green-500/30">
             🟢 On Time
         </span>
 
-        <div class="text-xs text-green-600 mt-1">
-            {{ $today->diffInDays($deadline) }} day{{ $today->diffInDays($deadline) > 1 ? 's' : '' }} left
+        <div class="text-xs text-green-400 mt-2">
+            {{ $today->diffInDays($deadline) }}
+            day{{ $today->diffInDays($deadline) > 1 ? 's' : '' }}
+            left
         </div>
 
     @endif
 
 @else
 
-    <span class="text-gray-400">-</span>
+    <span class="text-gray-500">
+        -
+    </span>
 
 @endif
 
 </td>
 
-                        <td class="px-6 py-3">
+<td class="px-6 py-4">
 
-                            <div class="flex gap-3">
+    <div class="flex items-center gap-2">
 
-                                <a href="{{ route('tasks.show', $task->id) }}"
-                                   class="text-indigo-600 hover:underline">
+        <a href="{{ route('tasks.show', $task->id) }}"
+           class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 transition">
 
-                                    View
+            View
 
-                                </a>
+        </a>
 
-                                <a href="{{ route('tasks.edit', $task->id) }}"
-                                   class="text-blue-600 hover:underline">
+        <a href="{{ route('tasks.edit', $task->id) }}"
+           class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition">
 
-                                    Edit
+            Edit
 
-                                </a>
+        </a>
 
-                                <form action="{{ route('tasks.destroy', $task->id) }}"
-                                      method="POST">
+        <form action="{{ route('tasks.destroy', $task->id) }}"
+              method="POST">
 
-                                    @csrf
-                                    @method('DELETE')
+            @csrf
+            @method('DELETE')
 
-                                    <button
-                                        onclick="return confirm('Delete task?')"
-                                        class="text-red-600 hover:underline">
+            <button
+                type="submit"
+                onclick="return confirm('Delete task?')"
+                class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 transition">
 
-                                        Delete
+                Delete
 
-                                    </button>
+            </button>
 
-                                </form>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-                @empty
-
-                    <tr>
-
-                        <td colspan="5"
-                            class="text-center py-10 text-gray-500">
-
-                            No tasks found.
-
-                        </td>
-
-                    </tr>
-
-                @endforelse
-
-            </tbody>
-
-        </table>
+        </form>
 
     </div>
 
+</td>
+
+</tr>
+
+@empty
+
+<tr>
+
+    <td colspan="5"
+        class="py-12 text-center text-gray-400">
+
+        No tasks found.
+
+    </td>
+
+</tr>
+
+@endforelse
+
+</tbody>
+
+</table>
+
 </div>
 
+</div>
 
 </x-app-layout>

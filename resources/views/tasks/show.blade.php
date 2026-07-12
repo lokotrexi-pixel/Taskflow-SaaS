@@ -1,152 +1,169 @@
 <x-app-layout>
 
-    <div class="max-w-5xl mx-auto py-8">
+<div class="max-w-5xl mx-auto py-10">
 
-        <div class="flex justify-between items-center mb-8">
+    {{-- Header --}}
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
 
+        <div>
+
+            <h1 class="text-3xl font-bold text-white">
+                {{ $task->title }}
+            </h1>
+
+            <p class="text-gray-400 mt-2">
+                View detailed information about this task.
+            </p>
+
+        </div>
+
+        <a href="{{ route('tasks.edit', $task->id) }}"
+           class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
+
+            ✏ Edit Task
+
+        </a>
+
+    </div>
+
+    {{-- Detail Card --}}
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8">
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            {{-- Description --}}
             <div>
 
-                <h1 class="text-3xl font-bold">
-                    {{ $task->title }}
-                </h1>
+                <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3">
+                    Description
+                </h3>
 
-                <p class="text-gray-500 mt-2">
-                    Detail informasi task.
+                <p class="text-white leading-7">
+                    {{ $task->description ?? 'No description.' }}
                 </p>
 
             </div>
 
-            <a href="{{ route('tasks.edit', $task->id) }}"
-                class="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-3 rounded-lg">
+            {{-- Status --}}
+            <div>
 
-                Edit Task
+                <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3">
+                    Status
+                </h3>
 
-            </a>
+                @if($task->status == 'todo')
 
-        </div>
+                    <span class="px-3 py-1 rounded-full bg-yellow-500/20 border border-yellow-500/30 text-yellow-300 text-sm">
 
-        <div class="bg-white rounded-xl shadow">
-
-            <div class="grid grid-cols-2 gap-8 p-8">
-
-                <div>
-
-                    <h3 class="text-gray-500 text-sm mb-2">
-
-                        Description
-
-                    </h3>
-
-                    <p class="text-lg">
-
-                        {{ $task->description ?? 'No description.' }}
-
-                    </p>
-
-                </div>
-
-                <div>
-
-                    <h3 class="text-gray-500 text-sm mb-2">
-
-                        Status
-
-                    </h3>
-
-                    <span class="inline-block px-3 py-1 rounded-lg bg-blue-100 text-blue-700 font-semibold">
-
-                        {{ ucfirst($task->status) }}
+                        Todo
 
                     </span>
 
-                </div>
+                @elseif($task->status == 'doing')
 
-                <div>
+                    <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-sm">
 
-                    <h3 class="text-gray-500 text-sm mb-2">
+                        In Progress
 
-                        Deadline
+                    </span>
 
-                    </h3>
+                @else
 
-                    <p class="text-lg">
+                    <span class="px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30 text-green-300 text-sm">
 
-                        {{ $task->deadline ? \Carbon\Carbon::parse($task->deadline)->format('d M Y') : '-' }}
+                        Done
 
-                    </p>
+                    </span>
 
-                </div>
+                @endif
 
-                <div>
+            </div>
 
-                    <h3 class="text-gray-500 text-sm mb-2">
+            {{-- Deadline --}}
+            <div>
 
-                        Project
+                <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3">
+                    Deadline
+                </h3>
 
-                    </h3>
+                <p class="text-white">
 
-                    <p class="text-lg">
+                    {{ $task->deadline
+                        ? \Carbon\Carbon::parse($task->deadline)->format('d M Y')
+                        : '-' }}
 
-                        {{ $task->project->name }}
+                </p>
 
-                    </p>
+            </div>
 
-                </div>
+            {{-- Project --}}
+            <div>
 
-                <div>
+                <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3">
+                    Project
+                </h3>
 
-                    <h3 class="text-gray-500 text-sm mb-2">
+                <p class="text-white">
 
-                        Workspace
+                    {{ $task->project->name }}
 
-                    </h3>
+                </p>
 
-                    <p class="text-lg">
+            </div>
 
-                        {{ $task->project->workspace->name }}
+            {{-- Workspace --}}
+            <div>
 
-                    </p>
+                <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3">
+                    Workspace
+                </h3>
 
-                </div>
+                <p class="text-white">
 
-                <div>
+                    {{ $task->project->workspace->name }}
 
-                    <h3 class="text-gray-500 text-sm mb-2">
+                </p>
 
-                        Created At
+            </div>
 
-                    </h3>
+            {{-- Created --}}
+            <div>
 
-                    <p class="text-lg">
+                <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3">
+                    Created At
+                </h3>
 
-                        {{ $task->created_at->format('d M Y H:i') }}
+                <p class="text-white">
 
-                    </p>
+                    {{ $task->created_at->format('d M Y H:i') }}
 
-                </div>
+                </p>
 
             </div>
 
         </div>
 
-        <div class="mt-8 flex gap-3">
+    </div>
 
-            <a href="{{ route('tasks.index') }}"
-                class="bg-gray-700 hover:bg-gray-800 text-white px-5 py-3 rounded-lg">
+    {{-- Bottom Action --}}
+    <div class="mt-8 flex flex-wrap gap-3">
 
-                ← Back to Tasks
+        <a href="{{ route('tasks.index') }}"
+           class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
 
-            </a>
+            ← Back to Tasks
 
-            <a href="{{ route('projects.show', $task->project_id) }}"
-                class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg">
+        </a>
 
-                View Project
+        <a href="{{ route('projects.show', $task->project_id) }}"
+           class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white hover:scale-105 transition">
 
-            </a>
+            📂 View Project
 
-        </div>
+        </a>
 
     </div>
+
+</div>
 
 </x-app-layout>

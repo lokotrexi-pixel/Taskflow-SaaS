@@ -10,6 +10,7 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\WorkspaceSwitchController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\CalendarController;
 
 /*
 |--------------------------------------------------------------------------
@@ -85,6 +86,15 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('tasks', TaskController::class);
 
+
+    /*
+|--------------------------------------------------------------------------
+| CALENDAR
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/calendar', [CalendarController::class, 'index'])
+    ->name('calendar.index');
 
     /*
     |--------------------------------------------------------------------------

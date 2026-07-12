@@ -21,20 +21,25 @@ class WorkspaceSwitchController extends Controller
 
 
 
-        // Premium workspace terkunci untuk Basic user
+        // Jika workspace premium tapi user belum premium
         if ($workspace->is_premium && !Auth::user()->is_premium) {
 
-    return redirect()
-        ->route('pricing.index')
-        ->with('error', '🔒 This workspace requires Premium access.');
+            return redirect()
+                ->route('pricing.index')
+                ->with('error', '🔒 This workspace requires Premium access.');
 
-}
+        }
 
 
 
+        // Simpan workspace aktif
         session([
             'active_workspace_id' => $workspace->id
         ]);
+
+
+        // Bersihkan error premium lama
+        session()->forget('error');
 
 
 

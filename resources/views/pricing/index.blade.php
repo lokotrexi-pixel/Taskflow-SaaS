@@ -2,7 +2,7 @@
 
 @if(session('error'))
     <div class="max-w-6xl mx-auto mt-6">
-        <div class="bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-lg">
+        <div class="bg-red-500/10 border border-red-500/30 text-red-300 backdrop-blur-xl px-4 py-3 rounded-lg">
             {{ session('error') }}
         </div>
     </div>
@@ -11,20 +11,20 @@
 
 @if(session('success'))
     <div class="max-w-6xl mx-auto mt-6">
-        <div class="bg-green-100 border border-green-300 text-green-700 px-4 py-3 rounded-lg">
+        <div class="bg-green-500/10 border border-green-500/30 text-green-300 backdrop-blur-xl px-4 py-3 rounded-lg">
             {{ session('success') }}
         </div>
     </div>
 @endif
 
 
-<div class="max-w-7xl mx-auto">
+<div class="max-w-7xl mx-auto py-10 px-6">
 
-    <h1 class="text-3xl font-bold mb-2">
+    <h1 class="text-4xl font-bold text-white mb-2">
         Pricing
     </h1>
 
-    <p class="text-gray-500 mb-8">
+    <p class="text-gray-400 mb-8">
         Choose the plan that fits your needs.
     </p>
 
@@ -34,18 +34,18 @@
 
         <!-- BASIC -->
 
-        <div class="bg-white rounded-xl shadow p-8 border">
+        <div class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-2xl shadow-xl p-8 flex flex-col transition-all duration-300">
 
-            <h2 class="text-2xl font-bold">
+            <h2 class="text-2xl font-bold text-white">
                 Basic
             </h2>
 
-            <p class="text-gray-500 mb-6">
+            <p class="text-gray-400 mb-6">
                 Free
             </p>
 
 
-            <ul class="space-y-3">
+            <ul class="space-y-3 text-gray-300">
 
                 <li>✅ 1 Workspace</li>
 
@@ -53,22 +53,24 @@
 
                 <li>✅ 5 Tasks</li>
 
-                <li>✅ Dashboard</li>
+                 <li>✅ Workspace Management</li>
 
-                <li>✅ Search</li>
+    <li>✅ Project &amp; Task Management</li>
 
-                <li>✅ Workspace Switching</li>
+               
 
             </ul>
 
 
+ <div class="mt-12"></div>
             @if(auth()->user()->is_premium)
 
                 <form method="POST" action="{{ route('pricing.basic') }}">
                     @csrf
 
                     <button
-                        class="mt-8 w-full bg-gray-200 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-300">
+                
+    class="mt-8 mb-2 w-full bg-[#1E293B] text-gray-300 font-semibold py-3 rounded-xl border border-gray-700 hover:border-indigo-500 hover:bg-[#273449] transition">
 
                         Back to Basic
 
@@ -79,7 +81,7 @@
             @else
 
                 <button
-                    class="mt-8 w-full bg-gray-300 text-gray-700 py-3 rounded-lg cursor-default">
+                    class="mt-8 w-full bg-[#1E293B] text-gray-300 py-3 rounded-lg border border-gray-700 cursor-default">
 
                     Current Plan
 
@@ -94,7 +96,14 @@
 
         <!-- PREMIUM -->
 
-        <div class="bg-indigo-600 text-white rounded-xl shadow-lg p-8">
+        <div class="bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6]
+border border-indigo-400/30
+backdrop-blur-xl
+rounded-2xl
+shadow-2xl
+shadow-indigo-500/30
+p-8
+flex flex-col">
 
 
             <h2 class="text-2xl font-bold">
@@ -110,28 +119,30 @@
 
             <ul class="space-y-3">
 
-                <li>🚀 Unlimited Workspace</li>
+    <li>🚀 Unlimited Workspaces</li>
 
-                <li>🚀 Unlimited Project</li>
+    <li>🚀 Unlimited Projects</li>
 
-                <li>🚀 Unlimited Task</li>
+    <li>🚀 Unlimited Tasks</li>
 
-                <li>📊 Dashboard Analytics</li>
+    <li>📊 Advanced Analytics</li>
 
-                <li>📄 Export PDF</li>
+    <li>🕒 Activity Timeline</li>
 
-                <li>🎨 Custom Theme</li>
+    <li>🔍 Advanced Search & Filter</li>
 
-                <li>💬 Priority Support</li>
+    <li>📅 Calendar View</li>
 
-            </ul>
+    <li>📄 Export PDF</li>
+
+</ul>
 
 
 
             @if(auth()->user()->is_premium)
 
                 <button
-                    class="mt-8 w-full bg-white text-indigo-700 font-semibold py-3 rounded-lg cursor-default">
+                    class="mt-8 mb-2 w-full bg-white text-[#5B5FEF] font-bold py-3 rounded-xl shadow-lg hover:shadow-xl transition">
 
                     Premium Active 🎉
 
@@ -146,7 +157,7 @@
 
                     <button
                         type="submit"
-                        class="mt-8 w-full bg-white text-indigo-700 font-semibold py-3 rounded-lg hover:bg-gray-100">
+                        class="mt-8 w-full bg-white text-indigo-700 font-semibold py-3 rounded-lg shadow-lg hover:bg-gray-100 hover:scale-[1.02] transition-all duration-300">
 
                         Upgrade Now
 
@@ -159,7 +170,7 @@
 
 
 
-            <p class="text-xs mt-4 text-indigo-100">
+            <p class="text-sm mt-6 text-center text-indigo-100/80">
                 Demo Version - Payment Gateway Coming Soon
             </p>
 

@@ -1,84 +1,182 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Projects</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<x-app-layout>
 
-<body class="bg-light">
+<div class="max-w-7xl mx-auto py-10">
 
-<div class="container mt-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>📦 Projects</h2>
+    {{-- Header --}}
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
 
         <div>
-            <a href="/dashboard" class="btn btn-secondary btn-sm">⬅ Dashboard</a>
-            <a href="{{ route('projects.create') }}" class="btn btn-primary btn-sm">+ Create Project</a>
+
+            <h1 class="text-3xl font-bold text-white">
+                Projects
+            </h1>
+
+            <p class="text-gray-400 mt-1">
+                Organize all your projects.
+            </p>
+
         </div>
+
+        <div class="flex gap-3">
+
+            <a href="{{ route('dashboard') }}"
+               class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
+
+                ← Dashboard
+
+            </a>
+
+            <a href="{{ route('projects.create') }}"
+               class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
+
+                + Create Project
+
+            </a>
+
+        </div>
+
     </div>
 
+    {{-- Success --}}
     @if(session('success'))
-        <div class="alert alert-success">
+
+        <div class="mb-6 rounded-xl bg-green-500/20 border border-green-500/30 text-green-300 px-5 py-4">
+
             {{ session('success') }}
+
         </div>
+
     @endif
 
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
+    {{-- Table --}}
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl">
 
-            <table class="table table-hover mb-0">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Name</th>
-                        <th>Workspace</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+        <table class="w-full">
 
-                <tbody>
-                @foreach($projects as $project)
-                    <tr>
+            <thead class="bg-white/5 border-b border-gray-700">
 
-                        <td>
-                            <a href="{{ route('projects.show', $project->id) }}" class="text-decoration-none">
-                                {{ $project->name }}
+                <tr>
+
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Project
+                    </th>
+
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Workspace
+                    </th>
+
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Status
+                    </th>
+
+                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            @forelse($projects as $project)
+
+                <tr class="border-t border-gray-700 hover:bg-white/5 transition">
+
+                    <td class="px-6 py-4">
+
+                        <a href="{{ route('projects.show', $project->id) }}"
+                           class="font-semibold text-white hover:text-indigo-400 transition">
+
+                            {{ $project->name }}
+
+                        </a>
+
+                    </td>
+
+                    <td class="px-6 py-4 text-gray-400">
+
+                        {{ $project->workspace->name ?? '-' }}
+
+                    </td>
+
+                    <td class="px-6 py-4">
+
+                        @if($project->status == 'active')
+
+                            <span class="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-300 border border-green-500/30">
+
+                                Active
+
+                            </span>
+
+                        @else
+
+                            <span class="px-3 py-1 rounded-full text-xs bg-gray-500/20 text-gray-300 border border-gray-500/30">
+
+                                Archived
+
+                            </span>
+
+                        @endif
+
+                    </td>
+
+                    <td class="px-6 py-4">
+
+                        <div class="flex items-center gap-2">
+
+                            <a href="{{ route('projects.edit', $project->id) }}"
+                               class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition">
+
+                                Edit
+
                             </a>
-                        </td>
 
-                        <td>{{ $project->workspace->name ?? '-' }}</td>
+                            <form action="{{ route('projects.destroy', $project->id) }}"
+                                  method="POST">
 
-                        <td>
-                            @if($project->status == 'active')
-                                <span class="badge bg-success">Active</span>
-                            @else
-                                <span class="badge bg-secondary">Archived</span>
-                            @endif
-                        </td>
-
-                        <td>
-                            <a href="{{ route('projects.edit', $project->id) }}" class="btn btn-warning btn-sm">Edit</a>
-
-                            <form action="{{ route('projects.destroy', $project->id) }}" method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
-                                <button class="btn btn-danger btn-sm" onclick="return confirm('Hapus project?')">
+
+                                <button
+                                    type="submit"
+                                    onclick="return confirm('Delete project?')"
+                                    class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 transition">
+
                                     Delete
+
                                 </button>
+
                             </form>
-                        </td>
 
-                    </tr>
-                @endforeach
-                </tbody>
+                        </div>
 
-            </table>
+                    </td>
 
-        </div>
+                </tr>
+
+            @empty
+
+                <tr>
+
+                    <td colspan="4"
+                        class="py-10 text-center text-gray-400">
+
+                        No projects found.
+
+                    </td>
+
+                </tr>
+
+            @endforelse
+
+            </tbody>
+
+        </table>
+
     </div>
 
 </div>
 
-</body>
-</html>
+</x-app-layout>

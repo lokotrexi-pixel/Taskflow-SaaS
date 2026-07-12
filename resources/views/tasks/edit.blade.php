@@ -1,127 +1,185 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Task</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<x-app-layout>
 
-<body class="bg-light">
+<div class="max-w-4xl mx-auto py-10">
 
-<div class="container mt-5">
+    <div class="mb-8">
 
-    <h3>✏ Edit Task</h3>
+        <h1 class="text-3xl font-bold text-white">
+            ✏ Edit Task
+        </h1>
+
+        <p class="text-gray-400 mt-2">
+            Update your task information.
+        </p>
+
+    </div>
 
     @if($projects->isEmpty())
 
-        <div class="alert alert-warning">
-            <h5>Tidak ada Project</h5>
+        <div class="bg-[#111827]/80 border border-yellow-500/30 rounded-2xl backdrop-blur-xl p-8">
 
-            <p>
-                Workspace aktif belum memiliki Project.
-                Silakan buat Project terlebih dahulu.
+            <h2 class="text-2xl font-bold text-yellow-400">
+                ⚠ No Project Found
+            </h2>
+
+            <p class="text-gray-300 mt-3">
+                The active workspace doesn't have any project yet.
+                Please create a project first.
             </p>
 
-            <a href="{{ route('projects.create') }}" class="btn btn-primary">
-                + Create Project
-            </a>
+            <div class="flex gap-3 mt-6">
 
-            <a href="{{ route('tasks.index') }}" class="btn btn-secondary">
-                Kembali
-            </a>
+                <a href="{{ route('projects.create') }}"
+                   class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white hover:scale-105 transition">
+
+                    + Create Project
+
+                </a>
+
+                <a href="{{ route('tasks.index') }}"
+                   class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
+
+                    ← Back
+
+                </a>
+
+            </div>
+
         </div>
 
     @else
 
-        <form method="POST" action="{{ route('tasks.update', $task->id) }}" class="card p-4">
+    <form
+        method="POST"
+        action="{{ route('tasks.update', $task->id) }}"
+        class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8">
 
-            @csrf
-            @method('PUT')
+        @csrf
+        @method('PUT')
 
-            <div class="mb-3">
-                <label class="form-label">Project</label>
+        {{-- Project --}}
+        <div class="mb-6">
 
-                <select name="project_id" class="form-control">
+            <label class="block text-gray-300 mb-2">
+                Project
+            </label>
 
-                    @foreach($projects as $project)
+            <select
+                name="project_id"
+                class="w-full bg-[#0F172A] border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-indigo-500 outline-none">
 
-                        <option
-                            value="{{ $project->id }}"
-                            {{ $task->project_id == $project->id ? 'selected' : '' }}
-                        >
-                            {{ $project->name }}
-                        </option>
+                @foreach($projects as $project)
 
-                    @endforeach
+                    <option
+                        value="{{ $project->id }}"
+                        {{ $task->project_id == $project->id ? 'selected' : '' }}>
 
-                </select>
-            </div>
+                        {{ $project->name }}
 
-            <div class="mb-3">
-                <label class="form-label">Title</label>
+                    </option>
 
-                <input
-                    type="text"
-                    name="title"
-                    value="{{ old('title', $task->title) }}"
-                    class="form-control"
-                    required
-                >
-            </div>
+                @endforeach
 
-            <div class="mb-3">
-                <label class="form-label">Description</label>
+            </select>
 
-                <textarea
-                    name="description"
-                    class="form-control"
-                    rows="4"
-                >{{ old('description', $task->description) }}</textarea>
-            </div>
+        </div>
 
-            <div class="mb-3">
-                <label class="form-label">Status</label>
+        {{-- Title --}}
+        <div class="mb-6">
 
-               <select name="status" class="form-control">
+            <label class="block text-gray-300 mb-2">
+                Title
+            </label>
 
-    <option value="todo" {{ $task->status == 'todo' ? 'selected' : '' }}>
-        Todo
-    </option>
+            <input
+                type="text"
+                name="title"
+                value="{{ old('title', $task->title) }}"
+                required
+                class="w-full bg-[#0F172A] border border-gray-700 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:border-indigo-500 outline-none">
 
-    <option value="doing" {{ $task->status == 'doing' ? 'selected' : '' }}>
-        In Progress
-    </option>
+        </div>
 
-    <option value="done" {{ $task->status == 'done' ? 'selected' : '' }}>
-        Done
-    </option>
+        {{-- Description --}}
+        <div class="mb-6">
 
-</select>
-            </div>
+            <label class="block text-gray-300 mb-2">
+                Description
+            </label>
 
-            <div class="mb-3">
-                <label class="form-label">Deadline</label>
+            <textarea
+                name="description"
+                rows="5"
+                class="w-full bg-[#0F172A] border border-gray-700 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:border-indigo-500 outline-none">{{ old('description', $task->description) }}</textarea>
 
-                <input
-                    type="date"
-                    name="deadline"
-                    value="{{ old('deadline', $task->deadline) }}"
-                    class="form-control"
-                >
-            </div>
+        </div>
 
-            <button class="btn btn-primary">
-                Update
+        {{-- Status --}}
+        <div class="mb-6">
+
+            <label class="block text-gray-300 mb-2">
+                Status
+            </label>
+
+            <select
+                name="status"
+                class="w-full bg-[#0F172A] border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-indigo-500 outline-none">
+
+                <option value="todo" {{ $task->status == 'todo' ? 'selected' : '' }}>
+                    Todo
+                </option>
+
+                <option value="doing" {{ $task->status == 'doing' ? 'selected' : '' }}>
+                    In Progress
+                </option>
+
+                <option value="done" {{ $task->status == 'done' ? 'selected' : '' }}>
+                    Done
+                </option>
+
+            </select>
+
+        </div>
+
+        {{-- Deadline --}}
+        <div class="mb-8">
+
+            <label class="block text-gray-300 mb-2">
+                Deadline
+            </label>
+
+            <input
+                type="date"
+                name="deadline"
+                value="{{ old('deadline', $task->deadline) }}"
+                class="w-full bg-[#0F172A] border border-gray-700 rounded-xl px-4 py-3 text-white focus:border-indigo-500 outline-none">
+
+                    </div>
+
+        {{-- Button --}}
+        <div class="flex items-center gap-3">
+
+            <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
+
+                💾 Update Task
+
             </button>
 
-            <a href="{{ route('tasks.index') }}" class="btn btn-secondary">
+            <a href="{{ route('tasks.index') }}"
+               class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
+
                 Cancel
+
             </a>
 
-        </form>
+        </div>
+
+    </form>
 
     @endif
 
 </div>
 
-</body>
-</html>
+</x-app-layout>

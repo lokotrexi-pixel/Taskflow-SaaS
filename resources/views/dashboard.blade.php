@@ -1,7 +1,7 @@
 
 <x-app-layout>
 
-<div class="max-w-7xl mx-auto py-10">
+<div class="max-w-7xl mx-auto py-10 px-6">
 
 
     {{-- PREMIUM UNLOCK ANIMATION --}}
@@ -9,7 +9,7 @@
 
 <div 
     id="premium-alert"
-    class="mb-8 bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 rounded-xl shadow-lg animate-pulse transition-opacity duration-500">
+    class="mb-8 bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl animate-pulse transition-all duration-500">
 
     <h2 class="text-3xl font-bold">
         🎉 Premium Unlocked!
@@ -47,17 +47,17 @@
     {{-- PREMIUM STATUS --}}
     @if($isPremium)
 
-        <div class="mb-8 bg-yellow-50 border border-yellow-300 rounded-xl p-5">
+        <div class="mb-8 bg-[#0F172A]/80 border border-yellow-500/20 backdrop-blur-xl rounded-2xl p-6 shadow-2xl">
 
             <div class="flex items-center justify-between">
 
                 <div>
 
-                    <h2 class="text-xl font-bold text-yellow-700">
+                    <h2 class="text-xl font-bold text-yellow-400">
                         ⭐ Premium Plan Active
                     </h2>
 
-                    <p class="text-yellow-600 mt-1">
+                    <p class="text-gray-300 mt-1">
                         You have access to unlimited Workspaces, Projects, and Tasks.
                     </p>
 
@@ -65,7 +65,7 @@
 
 
                 <a href="{{ route('pricing.index') }}"
-                   class="bg-yellow-500 text-white px-5 py-2 rounded-lg hover:bg-yellow-600">
+                   class="bg-gradient-to-r from-amber-400 to-orange-500 text-white px-6 py-3 rounded-xl shadow-lg hover:scale-105 transition-all duration-300">
 
                     Manage Plan
 
@@ -88,11 +88,11 @@
 
     <div>
 
-        <h1 class="text-3xl font-bold text-gray-800">
+        <h1 class="text-3xl font-bold text-white">
             SaaS Control Center
         </h1>
 
-        <p class="text-gray-500 mt-1">
+        <p class="text-gray-400 mt-1">
             Manage your Workspaces, Projects, and Tasks
         </p>
 
@@ -102,7 +102,7 @@
 
         <a href="{{ route('export.workspace') }}"
            target="_blank"
-           class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+          class="inline-flex items-center gap-2 bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white px-6 py-3 rounded-2xl shadow-2xl shadow-indigo-500/30 hover:scale-105 transition-all duration-300">
 
             📄 Export Report
 
@@ -111,7 +111,7 @@
     @else
 
         <a href="{{ route('pricing.index') }}"
-           class="inline-flex items-center gap-2 bg-gray-900 hover:bg-black text-white px-5 py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+           class="inline-flex items-center gap-2 bg-[#111827]/80 border border-gray-700 hover:border-indigo-500 text-white px-5 py-3 rounded-xl shadow-xl backdrop-blur-xl transition duration-300">
 
             🔒 Export Report (Premium)
 
@@ -126,20 +126,20 @@
 
     <!-- NAV CARDS -->
 
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
 
 
 
         <!-- WORKSPACE -->
 
         <a href="{{ route('workspaces.index') }}"
-           class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
 
-            <h2 class="text-xl font-bold text-gray-800">
+            <h2 class="text-xl font-bold text-white">
                 Workspaces
             </h2>
 
-            <p class="text-gray-500 mt-2">
+            <p class="text-gray-400 mt-2">
                 Manage your workspaces
             </p>
 
@@ -151,14 +151,14 @@
         <!-- PROJECT -->
 
         <a href="{{ route('projects.index') }}"
-           class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
 
 
-            <h2 class="text-xl font-bold text-gray-800">
+            <h2 class="text-xl font-bold text-white">
                 Projects
             </h2>
 
-            <p class="text-gray-500 mt-2">
+            <p class="text-gray-400 mt-2">
                 Organize your projects
             </p>
 
@@ -172,14 +172,13 @@
         <!-- TASK -->
 
         <a href="{{ route('tasks.index') }}"
-           class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
 
-
-            <h2 class="text-xl font-bold text-gray-800">
+            <h2 class="text-xl font-bold text-white">
                 Tasks
             </h2>
 
-            <p class="text-gray-500 mt-2">
+            <p class="text-gray-400 mt-2">
                 Track your tasks
             </p>
 
@@ -188,13 +187,44 @@
 
 
 
+<!-- CALENDAR -->
 
+@if($isPremium)
 
+<a href="{{ route('calendar.index') }}"
+   class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
+
+    <h2 class="text-xl font-bold text-white">
+        📅 Calendar
+    </h2>
+
+    <p class="text-gray-400 mt-2">
+        View deadlines in calendar mode
+    </p>
+
+</a>
+
+@else
+
+<a href="{{ route('pricing.index') }}"
+   class="bg-[#111827]/70 border-2 border-dashed border-gray-600 backdrop-blur-xl p-6 rounded-xl hover:border-indigo-500 transition-all duration-300">
+
+    <h2 class="text-xl font-bold text-gray-300">
+        🔒 Calendar
+    </h2>
+
+    <p class="text-gray-500 mt-2">
+        Premium Feature
+    </p>
+
+</a>
+
+@endif
 
         <!-- PREMIUM -->
 
         <a href="{{ route('pricing.index') }}"
-           class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 rounded-xl shadow hover:shadow-xl transition">
+           class="bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl shadow-indigo-500/30 hover:scale-[1.02] transition-all duration-300">
 
 
             <h2 class="text-xl font-bold">
@@ -240,9 +270,8 @@
     <!-- QUICK STATS -->
      @if($isPremium)
 
-<div class="mt-8 bg-white rounded-xl shadow p-6">
-
-    <h2 class="text-lg font-bold mb-5">
+<div class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
+    <h2 class="text-lg font-bold text-white mb-5">
         📊 Advanced Analytics
     </h2>
 
@@ -254,18 +283,18 @@
 
 @else
 
-<div class="mt-8 bg-white rounded-xl shadow p-6 text-center">
+<div class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6 text-center">
 
-    <h2 class="text-lg font-bold">
+    <h2 class="text-lg font-bold text-white">
         📊 Advanced Analytics
     </h2>
 
-    <p class="text-gray-500 mt-3">
+    <p class="text-gray-400 mt-3">
         Upgrade to Premium to unlock analytics.
     </p>
 
     <a href="{{ route('pricing.index') }}"
-       class="inline-block mt-5 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg">
+       class="inline-block mt-5 bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] px-5 py-2 rounded-lg text-white shadow-lg hover:scale-105 transition">
 
         Upgrade Now
 
@@ -275,10 +304,10 @@
 
 @endif
 
-    <div class="bg-white rounded-xl shadow p-6">
+    <div class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
 
 
-        <h2 class="font-bold text-lg mb-4">
+        <h2 class="font-bold text-lg text-white mb-4">
             Quick Overview
         </h2>
 
@@ -289,11 +318,11 @@
 
             <div>
 
-                <p class="text-gray-500">
+                <p class="text-gray-400">
                     Workspace
                 </p>
 
-                <p class="text-2xl font-bold">
+                <p class="text-2xl font-bold text-white">
                     {{ $totalWorkspace }}
                 </p>
 
@@ -303,11 +332,11 @@
 
             <div>
 
-                <p class="text-gray-500">
+                <p class="text-gray-400">
                     Projects
                 </p>
 
-                <p class="text-2xl font-bold">
+                <p class="text-2xl font-bold text-white">
                     {{ $totalProject }}
                 </p>
 
@@ -318,11 +347,11 @@
 
             <div>
 
-                <p class="text-gray-500">
+                <p class="text-gray-400">
                     Tasks
                 </p>
 
-                <p class="text-2xl font-bold">
+                <p class="text-2xl font-bold text-white">
                     {{ $totalTask }}
                 </p>
 
@@ -334,7 +363,7 @@
 
             <div>
 
-                <p class="text-gray-500">
+                <p class="text-gray-400">
                     Done
                 </p>
 
@@ -356,9 +385,9 @@
 
 @if($isPremium)
 
-<div class="mt-8 bg-white rounded-xl shadow p-6">
+<div class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
 
-    <h2 class="text-lg font-bold mb-5">
+    <h2 class="text-lg font-bold text-white mb-5">
         🕒 Recent Activity
     </h2>
 
@@ -370,7 +399,7 @@
 
                 @if($activity['type'] == 'project')
 
-                    <p class="font-medium">
+                    <p class="font-medium text-gray-200">
                         📁 Project
                         <span class="font-bold">{{ $activity['title'] }}</span>
                         created
@@ -378,7 +407,7 @@
 
                 @else
 
-                    <p class="font-medium">
+                    <p class="font-medium text-gray-200">
                         ✅ Task
                         <span class="font-bold">{{ $activity['title'] }}</span>
                         created
@@ -388,7 +417,7 @@
 
             </div>
 
-            <span class="text-sm text-gray-500">
+            <span class="text-sm text-gray-400">
                 {{ $activity['time']->diffForHumans() }}
             </span>
 
@@ -396,7 +425,7 @@
 
     @empty
 
-        <p class="text-gray-500">
+        <p class="text-gray-400">
             No recent activity.
         </p>
 
@@ -406,18 +435,18 @@
 
 @else
 
-<div class="mt-8 bg-white rounded-xl shadow p-6 text-center">
+<div class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6 text-center">
 
-    <h2 class="text-lg font-bold">
+    <h2 class="text-lg font-bold text-white">
         🕒 Activity Timeline
     </h2>
 
-    <p class="text-gray-500 mt-3">
+    <p class="text-gray-400 mt-3">
         Upgrade to Premium to unlock Activity Timeline.
     </p>
 
     <a href="{{ route('pricing.index') }}"
-       class="inline-block mt-5 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg">
+       class="inline-block mt-5 bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white px-5 py-2 rounded-lg shadow-lg hover:scale-105 transition">
 
         Upgrade Now
 

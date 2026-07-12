@@ -1,29 +1,114 @@
+
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
+    <div class="max-w-5xl mx-auto py-10 px-6">
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
+        {{-- Header --}}
+        <div class="mb-10">
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
+            <h1 class="text-3xl font-bold text-white flex items-center gap-3">
+                <span class="text-4xl">👤</span>
+                My Profile
+            </h1>
+
+            <p class="text-gray-400 mt-2">
+                Manage your TaskFlow account information, security, and preferences.
+            </p>
+
         </div>
+
+
+        <div class="space-y-8">
+
+
+            {{-- Profile Information --}}
+            <section class="bg-slate-900/70 backdrop-blur-xl 
+                            border border-white/10 
+                            rounded-3xl 
+                            shadow-xl 
+                            p-8">
+
+                <div class="mb-6">
+
+                    <h2 class="text-xl font-semibold text-white">
+                        Profile Information
+                    </h2>
+
+                    <p class="text-sm text-gray-400 mt-1">
+                        Update your name and email address.
+                    </p>
+
+                </div>
+
+
+                @include('profile.partials.update-profile-information-form')
+
+            </section>
+
+
+
+            {{-- Password --}}
+            <section class="bg-slate-900/70 backdrop-blur-xl 
+                            border border-white/10 
+                            rounded-3xl 
+                            shadow-xl 
+                            p-8">
+
+
+                <div class="mb-6">
+
+                    <h2 class="text-xl font-semibold text-white">
+                        Security
+                    </h2>
+
+                    <p class="text-sm text-gray-400 mt-1">
+                        Change your password to keep your account secure.
+                    </p>
+
+                </div>
+
+
+                @include('profile.partials.update-password-form')
+
+
+            </section>
+
+
+
+
+            {{-- Delete --}}
+            <section class="bg-red-500/10 
+                            border border-red-500/20 
+                            rounded-3xl 
+                            shadow-xl 
+                            p-8">
+
+
+                <div class="mb-6">
+
+                    <h2 class="text-xl font-semibold text-red-400">
+                        Danger Zone
+                    </h2>
+
+                    <p class="text-sm text-gray-400 mt-1">
+                        Permanently delete your TaskFlow account.
+                    </p>
+
+                </div>
+
+
+                @include('profile.partials.delete-user-form')
+
+
+            </section>
+
+
+
+        </div>
+
+
     </div>
+
+
 </x-app-layout>
+

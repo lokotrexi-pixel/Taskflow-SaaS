@@ -122,7 +122,64 @@ public function index(Request $request)
     ));
 }
 
+/**
+ * Show the form for creating a new resource.
+ */
+public function create()
+{
+    $workspaceId = session('active_workspace_id');
 
+    if (!$workspaceId) {
+
+        return redirect()
+            ->route('workspaces.index')
+            ->with('error', 'Pilih Workspace terlebih dahulu.');
+
+    }
+
+    $workspace = Workspace::where('id', $workspaceId)
+        ->where('user_id', Auth::id())
+        ->firstOrFail();
+
+    if ($workspace->is_premium && !Auth::user()->is_premium) {
+
+        return redirect()
+            ->route('pricing.index')
+            ->with(
+                'error',
+                '🔒 This workspace requires Premium access.'
+            );
+
+    }
+
+    $taskCount = Task::whereHas('project', function ($query) use ($workspaceId) {
+
+        $query->where('workspace_id', $workspaceId);
+
+    })->count();
+
+    if (!Auth::user()->is_premium && $taskCount >= 5) {
+
+        return redirect()
+            ->route('pricing.index')
+            ->with(
+                'error',
+                'You have reached the Basic plan limit. Upgrade to Premium to create more tasks.'
+            );
+
+    }
+
+    $projects = Project::whereHas('workspace', function ($query) use ($workspaceId) {
+
+        $query->where('user_id', Auth::id())
+              ->where('id', $workspaceId);
+
+    })
+    ->orderBy('name')
+    ->get();
+
+    return view('tasks.create', compact('projects'));
+}
 
     /**
      * Store a newly created resource in storage.
