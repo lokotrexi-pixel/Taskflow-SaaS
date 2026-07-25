@@ -18,7 +18,7 @@
 @endif
 
 
-<div class="max-w-7xl mx-auto py-10 px-6 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
+<div class="max-w-7xl mx-auto py-10 px-6" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
     <h1 class="text-4xl font-bold text-white mb-2 animate-fade-in-up stagger-1">
         Pricing

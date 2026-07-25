@@ -1,12 +1,14 @@
 import Alpine from 'alpinejs';
 import Chart from 'chart.js/auto';
 
-import './robot';
-
 import Lenis from 'lenis';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (document.getElementById('robot3d')) {
+    import('./robot');
+}
 
 // Register GSAP Plugin
 gsap.registerPlugin(ScrollTrigger);

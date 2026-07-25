@@ -1,6 +1,6 @@
 <x-app-layout>
 
-<div class="max-w-7xl mx-auto py-10 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
+<div class="max-w-7xl mx-auto py-10" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
     {{-- Header --}}
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 animate-fade-in-up stagger-1">
