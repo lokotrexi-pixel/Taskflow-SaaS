@@ -1,8 +1,8 @@
 <x-app-layout>
 
-<div class="max-w-4xl mx-auto py-10">
+<div class="max-w-4xl mx-auto py-10 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
-    <div class="mb-8">
+    <div class="mb-8 animate-fade-in-up stagger-1">
 
         <h1 class="text-3xl font-bold text-white">
             ➕ Create Project
@@ -17,7 +17,7 @@
     <form
         method="POST"
         action="{{ route('projects.store') }}"
-        class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8">
+        class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8 animate-fade-in-up stagger-2">
 
         @csrf
 
@@ -75,14 +75,14 @@
 
             <button
                 type="submit"
-                class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition btn-press">
 
                 🚀 Create Project
 
             </button>
 
             <a href="{{ route('projects.index') }}"
-               class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
+               class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition btn-press">
 
                 Cancel
 

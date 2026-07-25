@@ -1,8 +1,8 @@
 <x-app-layout>
 
-    <div class="max-w-7xl mx-auto py-8">
+    <div class="max-w-7xl mx-auto py-8 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
-        <div class="flex justify-between items-center mb-8">
+        <div class="flex justify-between items-center mb-8 animate-fade-in-up stagger-1">
 
             <div>
 
@@ -17,7 +17,7 @@
         </div>
 
         {{-- Stats --}}
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 animate-fade-in-up stagger-2">
 
             <div class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl p-6 text-center">
 
@@ -64,7 +64,7 @@
         {{-- Projects Table --}}
 
             <a href="{{ route('projects.create') }}"
-               class="bg-indigo-600 text-white px-5 py-3 rounded-lg hover:bg-indigo-700">
+               class="bg-indigo-600 text-white px-5 py-3 rounded-lg hover:bg-indigo-700 btn-press animate-fade-in-up stagger-3">
 
                 + New Project
 
@@ -72,7 +72,7 @@
 
         </div>
 
-        <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl overflow-hidden">
+        <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl overflow-hidden animate-fade-in-up stagger-4">
 
             <table class="w-full">
 

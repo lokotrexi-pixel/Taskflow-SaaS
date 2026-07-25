@@ -1,4 +1,3 @@
-
 <x-app-layout>
 
 <div class="max-w-7xl mx-auto py-10 px-6" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 50)">
@@ -9,7 +8,7 @@
 
 <div 
     id="premium-alert"
-    class="mb-8 bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl animate-pulse transition-all duration-500">
+    class="mb-8 bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl animate-pulse transition-all duration-500 animate-fade-in-down">
 
     <h2 class="text-3xl font-bold">
         🎉 Premium Unlocked!
@@ -47,7 +46,7 @@
     {{-- PREMIUM STATUS --}}
     @if($isPremium)
 
-        <div class="mb-8 bg-[#0F172A]/80 border border-yellow-500/20 backdrop-blur-xl rounded-2xl p-6 shadow-2xl">
+        <div class="mb-8 bg-[#0F172A]/80 border border-yellow-500/20 backdrop-blur-xl rounded-2xl p-6 shadow-2xl animate-fade-in-up stagger-1">
 
             <div class="flex items-center justify-between">
 
@@ -65,7 +64,7 @@
 
 
                 <a href="{{ route('pricing.index') }}"
-                   class="bg-gradient-to-r from-amber-400 to-orange-500 text-white px-6 py-3 rounded-xl shadow-lg hover:scale-105 transition-all duration-300">
+                   class="bg-gradient-to-r from-amber-400 to-orange-500 text-white px-6 py-3 rounded-xl shadow-lg hover:scale-105 transition-all duration-300 btn-press">
 
                     Manage Plan
 
@@ -79,12 +78,11 @@
 
 
 
-
     <!-- HEADER -->
 
     <!-- HEADER -->
 
-<div class="mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 animate-fade-in-up stagger-2">
 
     <div>
 
@@ -102,7 +100,7 @@
 
         <a href="{{ route('export.workspace') }}"
            target="_blank"
-          class="inline-flex items-center gap-2 bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white px-6 py-3 rounded-2xl shadow-2xl shadow-indigo-500/30 hover:scale-105 transition-all duration-300">
+          class="inline-flex items-center gap-2 bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white px-6 py-3 rounded-2xl shadow-2xl shadow-indigo-500/30 hover:scale-105 transition-all duration-300 btn-press">
 
             📄 Export Report
 
@@ -111,7 +109,7 @@
     @else
 
         <a href="{{ route('pricing.index') }}"
-           class="inline-flex items-center gap-2 bg-[#111827]/80 border border-gray-700 hover:border-indigo-500 text-white px-5 py-3 rounded-xl shadow-xl backdrop-blur-xl transition duration-300">
+           class="inline-flex items-center gap-2 bg-[#111827]/80 border border-gray-700 hover:border-indigo-500 text-white px-5 py-3 rounded-xl shadow-xl backdrop-blur-xl transition duration-300 btn-press">
 
             🔒 Export Report (Premium)
 
@@ -123,8 +121,7 @@
 
 
 
-
-    <!-- NAV CARDS -->
+    <!-- NAV CARDS animate-fade-in-up stagger-3 -->
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
 
@@ -138,7 +135,7 @@
            x-transition:enter-start="opacity-0 translate-y-4"
            x-transition:enter-end="opacity-100 translate-y-0"
            x-transition:enter-delay="0ms"
-           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-3">
 
             <h2 class="text-xl font-bold text-white">
                 Workspaces
@@ -161,7 +158,7 @@
            x-transition:enter-start="opacity-0 translate-y-4"
            x-transition:enter-end="opacity-100 translate-y-0"
            x-transition:enter-delay="100ms"
-           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-4">
 
 
             <h2 class="text-xl font-bold text-white">
@@ -187,7 +184,7 @@
            x-transition:enter-start="opacity-0 translate-y-4"
            x-transition:enter-end="opacity-100 translate-y-0"
            x-transition:enter-delay="200ms"
-           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-5">
 
             <h2 class="text-xl font-bold text-white">
                 Tasks
@@ -212,7 +209,7 @@
    x-transition:enter-start="opacity-0 translate-y-4"
    x-transition:enter-end="opacity-100 translate-y-0"
    x-transition:enter-delay="250ms"
-   class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
+   class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-6">
 
     <h2 class="text-xl font-bold text-white">
         📅 Calendar
@@ -254,7 +251,7 @@
            x-transition:enter-start="opacity-0 translate-y-4"
            x-transition:enter-end="opacity-100 translate-y-0"
            x-transition:enter-delay="300ms"
-           class="bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl shadow-indigo-500/30 hover:scale-[1.02] transition-all duration-300">
+           class="bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl shadow-indigo-500/30 hover:scale-[1.02] transition-all duration-300 btn-press animate-fade-in-up stagger-7">
 
 
             <h2 class="text-xl font-bold">

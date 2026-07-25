@@ -223,7 +223,7 @@
                     @csrf
 
                     <button
-                        class="px-5 py-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 hover:scale-105 transition text-white">
+                        class="px-5 py-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 hover:scale-105 transition text-white btn-press">
 
                         Logout
 
@@ -333,7 +333,7 @@
                     @csrf
 
                     <button type="submit"
-                            class="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 text-white hover:scale-[1.02] transition">
+                            class="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 text-white hover:scale-[1.02] transition btn-press">
 
                         🚪 Logout
 

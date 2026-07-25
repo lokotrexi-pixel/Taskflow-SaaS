@@ -24,10 +24,10 @@ $events = $tasks->map(function ($task) {
 
 @endphp
 
-<div class="max-w-7xl mx-auto py-10">
+<div class="max-w-7xl mx-auto py-10 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
     {{-- Header --}}
-    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-8">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-8 animate-fade-in-up stagger-1">
 
         <div>
 
@@ -43,7 +43,7 @@ $events = $tasks->map(function ($task) {
 
         <a
             href="{{ route('tasks.index') }}"
-            class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
+            class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition btn-press">
 
             ← Back to Tasks
 
@@ -67,7 +67,7 @@ $events = $tasks->map(function ($task) {
         {{-- Sidebar --}}
         <div>
 
-            <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-6">
+            <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-6 animate-fade-in-up stagger-2">
 
                 <h2 class="text-xl font-bold text-white mb-6">
 
@@ -75,9 +75,9 @@ $events = $tasks->map(function ($task) {
 
                 </h2>
 
-                @forelse($tasks as $task)
+                    @forelse($tasks as $task)
 
-                    <div class="border-b border-gray-700 py-4 last:border-0">
+                    <div class="border-b border-gray-700 py-4 last:border-0 animate-fade-in-up" style="animation-delay: {{ $loop->index * 0.05 }}s;">
 
                         <div class="font-semibold text-white">
 

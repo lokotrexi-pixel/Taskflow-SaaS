@@ -1,7 +1,7 @@
 <x-app-layout>
 
 @if(session('error'))
-    <div class="max-w-6xl mx-auto mt-6">
+    <div class="max-w-6xl mx-auto mt-6 animate-fade-in-down">
         <div class="bg-red-500/10 border border-red-500/30 text-red-300 backdrop-blur-xl px-4 py-3 rounded-lg">
             {{ session('error') }}
         </div>
@@ -10,7 +10,7 @@
 
 
 @if(session('success'))
-    <div class="max-w-6xl mx-auto mt-6">
+    <div class="max-w-6xl mx-auto mt-6 animate-fade-in-down">
         <div class="bg-green-500/10 border border-green-500/30 text-green-300 backdrop-blur-xl px-4 py-3 rounded-lg">
             {{ session('success') }}
         </div>
@@ -18,13 +18,13 @@
 @endif
 
 
-<div class="max-w-7xl mx-auto py-10 px-6">
+<div class="max-w-7xl mx-auto py-10 px-6 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
-    <h1 class="text-4xl font-bold text-white mb-2">
+    <h1 class="text-4xl font-bold text-white mb-2 animate-fade-in-up stagger-1">
         Pricing
     </h1>
 
-    <p class="text-gray-400 mb-8">
+    <p class="text-gray-400 mb-8 animate-fade-in-up stagger-2">
         Choose the plan that fits your needs.
     </p>
 
@@ -34,7 +34,7 @@
 
         <!-- BASIC -->
 
-        <div class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-2xl shadow-xl p-8 flex flex-col transition-all duration-300">
+        <div class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-2xl shadow-xl p-8 flex flex-col transition-all duration-300 animate-fade-in-up stagger-3">
 
             <h2 class="text-2xl font-bold text-white">
                 Basic
@@ -69,8 +69,8 @@
                     @csrf
 
                     <button
-                
-    class="mt-8 mb-2 w-full bg-[#1E293B] text-gray-300 font-semibold py-3 rounded-xl border border-gray-700 hover:border-indigo-500 hover:bg-[#273449] transition">
+                        type="submit"
+                        class="mt-8 mb-2 w-full bg-[#1E293B] text-gray-300 font-semibold py-3 rounded-xl border border-gray-700 hover:border-indigo-500 hover:bg-[#273449] transition btn-press">
 
                         Back to Basic
 
@@ -103,7 +103,7 @@
                     shadow-2xl
                     shadow-indigo-500/30
                     p-8
-                    flex flex-col">
+                    flex flex-col animate-fade-in-up stagger-4">
 
             <span class="absolute top-5 right-5 bg-yellow-300 text-black px-4 py-1 rounded-full text-sm font-bold">
                 MOST POPULAR
@@ -158,9 +158,9 @@
 
                     @csrf
 
-                    <button
-                        type="submit"
-                        class="mt-8 w-full bg-white text-indigo-700 font-semibold py-3 rounded-lg shadow-lg hover:bg-gray-100 hover:scale-[1.02] transition-all duration-300">
+                <button
+                    type="submit"
+                    class="mt-8 w-full bg-white text-indigo-700 font-semibold py-3 rounded-lg shadow-lg hover:bg-gray-100 hover:scale-[1.02] transition-all duration-300 btn-press">
 
                         Upgrade Now
 

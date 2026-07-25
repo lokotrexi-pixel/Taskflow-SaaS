@@ -1,9 +1,9 @@
 <x-app-layout>
 
-<div class="max-w-7xl mx-auto py-10">
+<div class="max-w-7xl mx-auto py-10 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
     {{-- Header --}}
-    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-8">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-8 animate-fade-in-up stagger-1">
 
         <div>
 
@@ -27,7 +27,7 @@
     </div>
 
     {{-- Info --}}
-    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8 mb-8">
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8 mb-8 animate-fade-in-up stagger-2">
 
         <div class="grid md:grid-cols-3 gap-8">
 
@@ -90,7 +90,7 @@
     </div>
 
     {{-- Task List --}}
-    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl">
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl animate-fade-in-up stagger-3">
 
         <div class="px-6 py-5 border-b border-gray-700">
 

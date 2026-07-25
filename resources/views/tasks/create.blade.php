@@ -1,8 +1,8 @@
 <x-app-layout>
 
-<div class="max-w-4xl mx-auto py-10">
+<div class="max-w-4xl mx-auto py-10 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
-    <div class="mb-8">
+    <div class="mb-8 animate-fade-in-up stagger-1">
 
         <h1 class="text-3xl font-bold text-white">
             ➕ Create Task
@@ -16,7 +16,7 @@
 
     @if($projects->isEmpty())
 
-        <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-2xl p-8">
+        <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-2xl p-8 animate-fade-in-up stagger-2">
 
             <h2 class="text-2xl font-bold text-yellow-300 mb-3">
                 ⚠ No Project Found
@@ -51,7 +51,7 @@
     <form
         method="POST"
         action="{{ route('tasks.store') }}"
-        class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8">
+        class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8 animate-fade-in-up stagger-3">
 
         @csrf
 
@@ -161,14 +161,14 @@
 
             <button
                 type="submit"
-                class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition btn-press">
 
                 🚀 Create Task
 
             </button>
 
             <a href="{{ route('tasks.index') }}"
-               class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
+               class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition btn-press">
 
                 Cancel
 

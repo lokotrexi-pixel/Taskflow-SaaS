@@ -1,10 +1,10 @@
 
 <x-app-layout>
 
-    <div class="max-w-5xl mx-auto py-10 px-6">
+    <div class="max-w-5xl mx-auto py-10 px-6 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
         {{-- Header --}}
-        <div class="mb-10">
+        <div class="mb-10 animate-fade-in-up stagger-1">
 
             <h1 class="text-3xl font-bold text-white flex items-center gap-3">
                 <span class="text-4xl">👤</span>
@@ -26,7 +26,7 @@
                             border border-white/10 
                             rounded-3xl 
                             shadow-xl 
-                            p-8">
+                            p-8 animate-fade-in-up stagger-2">
 
                 <div class="mb-6">
 
@@ -52,7 +52,7 @@
                             border border-white/10 
                             rounded-3xl 
                             shadow-xl 
-                            p-8">
+                            p-8 animate-fade-in-up stagger-3">
 
 
                 <div class="mb-6">
@@ -81,7 +81,7 @@
                             border border-red-500/20 
                             rounded-3xl 
                             shadow-xl 
-                            p-8">
+                            p-8 animate-fade-in-up stagger-4">
 
 
                 <div class="mb-6">

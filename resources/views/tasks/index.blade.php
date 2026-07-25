@@ -1,9 +1,9 @@
 <x-app-layout>
 
-<div class="max-w-7xl mx-auto py-10">
+<div class="max-w-7xl mx-auto py-10 page-enter" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
     {{-- Header --}}
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 animate-fade-in-up stagger-1">
 
         <div>
 
@@ -20,14 +20,14 @@
         <div class="flex gap-3">
 
             <a href="{{ route('dashboard') }}"
-               class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">
+               class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition btn-press animate-fade-in-up stagger-2">
 
                 ← Dashboard
 
             </a>
 
             <a href="{{ route('tasks.create') }}"
-               class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition">
+               class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white shadow-lg hover:scale-105 transition btn-press animate-fade-in-up stagger-3">
 
                 + Create Task
 
@@ -40,7 +40,7 @@
     {{-- Success --}}
     @if(session('success'))
 
-        <div class="mb-6 rounded-xl bg-green-500/20 border border-green-500/30 text-green-300 px-5 py-4">
+        <div class="mb-6 rounded-xl bg-green-500/20 border border-green-500/30 text-green-300 px-5 py-4 animate-fade-in-down">
 
             {{ session('success') }}
 
@@ -53,7 +53,7 @@
 
     <form method="GET"
           action="{{ route('tasks.index') }}"
-          class="mb-8">
+          class="mb-8 animate-fade-in-up stagger-3">
 
         <div class="grid md:grid-cols-4 gap-4">
 
@@ -145,7 +145,7 @@
     @endif
 
     {{-- Table --}}
-    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl">
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl animate-fade-in-up stagger-4">
 
         <table class="w-full">
 
@@ -181,7 +181,7 @@
 
             @forelse($tasks as $task)
 
-                <tr class="border-t border-gray-700 hover:bg-white/5 transition">
+                <tr class="border-t border-gray-700 hover:bg-white/5 transition animate-fade-in-up" style="animation-delay: {{ $loop->index * 0.03 }}s;">
 
                     <td class="px-6 py-4 font-semibold text-white">
                         {{ $task->title }}
@@ -295,14 +295,14 @@
     <div class="flex items-center gap-2">
 
         <a href="{{ route('tasks.show', $task->id) }}"
-           class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 transition">
+           class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 transition btn-press">
 
             View
 
         </a>
 
         <a href="{{ route('tasks.edit', $task->id) }}"
-           class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition">
+           class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition btn-press">
 
             Edit
 
@@ -317,7 +317,7 @@
             <button
                 type="submit"
                 onclick="return confirm('Delete task?')"
-                class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 transition">
+                class="px-3 py-1 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-500/30 transition btn-press">
 
                 Delete
 
