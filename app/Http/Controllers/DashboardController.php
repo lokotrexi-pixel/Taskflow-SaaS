@@ -60,9 +60,9 @@ class DashboardController extends Controller
         $stats = Task::whereIn('project_id', $projectIds)
             ->selectRaw('
                 COUNT(*) as total,
-                SUM(CASE WHEN status = "todo" THEN 1 ELSE 0 END) as todo,
-                SUM(CASE WHEN status = "doing" THEN 1 ELSE 0 END) as doing,
-                SUM(CASE WHEN status = "done" THEN 1 ELSE 0 END) as done
+                SUM(CASE WHEN status = \'todo\' THEN 1 ELSE 0 END) as todo,
+                SUM(CASE WHEN status = \'doing\' THEN 1 ELSE 0 END) as doing,
+                SUM(CASE WHEN status = \'done\' THEN 1 ELSE 0 END) as done
             ')
             ->first();
 
@@ -70,6 +70,8 @@ class DashboardController extends Controller
         $todoTask = $stats->todo ?? 0;
         $doingTask = $stats->doing ?? 0;
         $doneTask = $stats->done ?? 0;
+
+        $totalWorkspace = $workspaces->count();
 
         $totalProject = Project::whereIn('workspace_id', $activeWorkspaceIds)
             ->count();
@@ -81,8 +83,6 @@ class DashboardController extends Controller
         $archivedProject = Project::whereIn('workspace_id', $activeWorkspaceIds)
             ->where('status', 'archived')
             ->count();
-
-        $totalWorkspace = $workspaces->count();
 
         $recentProjects = Project::whereIn('workspace_id', $activeWorkspaceIds)
             ->latest()

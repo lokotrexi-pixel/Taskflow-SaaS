@@ -318,7 +318,12 @@
 
 @else
 
-<div class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6 text-center">
+<div x-show="loaded"
+     x-transition:enter="transition ease-out duration-700"
+     x-transition:enter-start="opacity-0 translate-y-6"
+     x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:enter-delay="400ms"
+     class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6 text-center">
 
     <h2 class="text-lg font-bold text-white">
         📊 Advanced Analytics
