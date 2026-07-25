@@ -1,9 +1,20 @@
+@php
+    use Illuminate\Support\Facades\Auth;
+
+    $navbarWorkspaces = Auth::check()
+        ? \App\Models\Workspace::where('user_id', Auth::id())->get()
+        : collect();
+
+    $activeWorkspace = session('active_workspace_id');
+@endphp
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'TaskFlow') }}</title>
 
@@ -41,7 +52,10 @@
 
         @auth
 
-            @include('layouts.navbar')
+            @include('layouts.navbar', [
+                'navbarWorkspaces' => $navbarWorkspaces,
+                'activeWorkspace' => $activeWorkspace,
+            ])
 
         @endauth
 
@@ -56,34 +70,34 @@
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", () => {
 
-    if (!document.startViewTransition) return;
+        if (!document.startViewTransition) return;
 
-    document.querySelectorAll('a').forEach(link => {
+        document.querySelectorAll('a').forEach(link => {
 
-        const url = new URL(link.href);
+            const url = new URL(link.href);
 
-        if (
-            url.origin === window.location.origin &&
-            !link.href.includes('#')
-        ) {
+            if (
+                url.origin === window.location.origin &&
+                !link.href.includes('#')
+            ) {
 
-            link.addEventListener('click', e => {
+                link.addEventListener('click', e => {
 
-                e.preventDefault();
+                    e.preventDefault();
 
-                document.startViewTransition(() => {
-                    window.location.href = link.href;
+                    document.startViewTransition(() => {
+                        window.location.href = link.href;
+                    });
+
                 });
 
-            });
+            }
 
-        }
+        });
 
     });
-
-});
 </script>
 </body>
 

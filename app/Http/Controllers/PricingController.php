@@ -60,10 +60,16 @@ class PricingController extends Controller
         session()->forget('premium_animation');
 
 
-        // Cari workspace milik user
         $workspace = Workspace::where('user_id', $user->id)
+            ->where('is_premium', false)
             ->orderBy('id')
             ->first();
+
+        if (!$workspace) {
+            $workspace = Workspace::where('user_id', $user->id)
+                ->orderBy('id')
+                ->first();
+        }
 
 
         if ($workspace) {

@@ -27,7 +27,7 @@ class TaskController extends Controller
 
         return redirect()
             ->route('workspaces.index')
-            ->with('error', 'Pilih Workspace terlebih dahulu.');
+            ->with('error', 'Please select a workspace first.');
 
     }
 
@@ -136,7 +136,7 @@ public function create()
 
         return redirect()
             ->route('workspaces.index')
-            ->with('error', 'Pilih Workspace terlebih dahulu.');
+            ->with('error', 'Please select a workspace first.');
 
     }
 
@@ -194,11 +194,11 @@ public function create()
 
         if (!$workspaceId) {
 
-            return redirect()
-                ->route('workspaces.index')
-                ->with('error', 'Pilih Workspace terlebih dahulu.');
+        return redirect()
+            ->route('workspaces.index')
+            ->with('error', 'Please select a workspace first.');
 
-        }
+    }
 
 
         $workspace = Workspace::where('id', $workspaceId)
@@ -281,9 +281,9 @@ public function create()
 
         return redirect()
             ->route('tasks.index')
-            ->with('success', 'Task berhasil ditambahkan.');
-    }
+            ->with('success', 'Task added successfully.');
 
+    }
 
 
     /**
@@ -452,9 +452,9 @@ public function create()
 
         return redirect()
             ->route('tasks.index')
-            ->with('success', 'Task berhasil diupdate.');
-    }
+            ->with('success', 'Task updated successfully.');
 
+    }
 
 
     /**
@@ -494,6 +494,6 @@ public function create()
 
         return redirect()
             ->route('tasks.index')
-            ->with('success', 'Task berhasil dihapus.');
+            ->with('success', 'Task deleted successfully.');
     }
 }

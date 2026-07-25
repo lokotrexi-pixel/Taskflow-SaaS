@@ -601,7 +601,6 @@ body::after{
     }
 
 }
-
 # Opened Files
 ## File Name
 resources\js\robot.js
@@ -619,73 +618,71 @@ if (!container) {
 
 } else {
 
-    try {
+    /*
+    |--------------------------------------------------------------------------
+    | Scene
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Scene
-        |--------------------------------------------------------------------------
-        */
+    const scene = new THREE.Scene();
 
-        const scene = new THREE.Scene();
+    /*
+    |--------------------------------------------------------------------------
+    | Camera
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Camera
-        |--------------------------------------------------------------------------
-        */
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+    );
 
-        const camera = new THREE.PerspectiveCamera(
-            45,
-            container.clientWidth / container.clientHeight,
-            0.1,
-            100
-        );
+    camera.position.set(0, 0.8, 5);
 
-        camera.position.set(0, 0.8, 5);
+    /*
+    |--------------------------------------------------------------------------
+    | Renderer
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Renderer
-        |--------------------------------------------------------------------------
-        */
+    const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true
+    });
 
-        const renderer = new THREE.WebGLRenderer({
-            antialias: true,
-            alpha: true
-        });
+    renderer.setPixelRatio(window.devicePixelRatio);
 
-        renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(
+        container.clientWidth,
+        container.clientHeight
+    );
 
-        renderer.setSize(
-            container.clientWidth,
-            container.clientHeight
-        );
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearAlpha(0);
 
-        renderer.setClearAlpha(0);
+    renderer.shadowMap.enabled = true;
 
-        renderer.shadowMap.enabled = true;
+    container.appendChild(renderer.domElement);
 
-        container.appendChild(renderer.domElement);
+    /*
+    |--------------------------------------------------------------------------
+    | Lighting
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Lighting
-        |--------------------------------------------------------------------------
-        */
+    const ambient = new THREE.AmbientLight(0xffffff, 3);
+    scene.add(ambient);
 
-        const ambient = new THREE.AmbientLight(0xffffff, 3);
-        scene.add(ambient);
+    const directional = new THREE.DirectionalLight(0xffffff, 5);
+    directional.position.set(5, 8, 5);
+    scene.add(directional);
 
-        const directional = new THREE.DirectionalLight(0xffffff, 5);
-        directional.position.set(5, 8, 5);
-        scene.add(directional);
-
-        const fill = new THREE.DirectionalLight(0x60A5FA, 2);
-        fill.position.set(-5, 2, 5);
-        scene.add(fill);
+    const fill = new THREE.DirectionalLight(0x60A5FA, 2);
+    fill.position.set(-5, 2, 5);
+    scene.add(fill);
 
 /*
 |--------------------------------------------------------------------------
@@ -869,31 +866,36 @@ scene.add(spot.target);
 
     });
 
-    } catch (e) {
-
-        console.warn("WebGL tidak tersedia, menampilkan fallback robot.", e);
-
-        container.innerHTML = `
-            <div style="
-                width:100%;
-                height:100%;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                color:#94A3B8;
-                font-family:system-ui,sans-serif;
-                text-align:center;
-                padding:20px;
-            ">
-                <div>
-                    <div style="font-size:80px;margin-bottom:16px;">🤖</div>
-                    <div style="font-size:18px;font-weight:600;color:#F8FAFC;">TaskFlow Robot</div>
-                    <div style="font-size:13px;color:#64748B;margin-top:6px;">3D preview unavailable in this environment</div>
-                </div>
-            </div>
-        `;
-
+}
+# Opened Files
+## File Name
+package.json
+## File Content
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.2",
+        "@tailwindcss/vite": "^4.0.0",
+        "alpinejs": "^3.4.2",
+        "autoprefixer": "^10.4.2",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^3.1",
+        "postcss": "^8.4.31",
+        "tailwindcss": "^3.1.0",
+        "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "chart.js": "^4.5.1",
+        "gsap": "^3.15.0",
+        "lenis": "^1.3.25",
+        "lucide": "^1.23.0",
+        "three": "^0.185.1"
     }
-
 }
 

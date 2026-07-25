@@ -113,7 +113,7 @@ class WorkspaceController extends Controller
 
     return redirect()
         ->route('workspaces.index')
-        ->with('success', 'Workspace berhasil ditambahkan.');
+            ->with('success', 'Workspace added successfully.');
 }
 
 
@@ -218,7 +218,7 @@ class WorkspaceController extends Controller
 
         return redirect()
             ->route('workspaces.index')
-            ->with('success', 'Workspace berhasil diupdate.');
+            ->with('success', 'Workspace updated successfully.');
     }
 
 
@@ -280,6 +280,6 @@ if ($nextWorkspace) {
 
         return redirect()
             ->route('workspaces.index')
-            ->with('success', 'Workspace berhasil dihapus.');
+            ->with('success', 'Workspace deleted successfully.');
     }
 }

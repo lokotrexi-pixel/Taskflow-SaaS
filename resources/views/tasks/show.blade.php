@@ -88,9 +88,7 @@
 
                 <p class="text-white">
 
-                    {{ $task->deadline
-                        ? \Carbon\Carbon::parse($task->deadline)->format('d M Y')
-                        : '-' }}
+                    {{ $task->deadline->format('d M Y') }}
 
                 </p>
 

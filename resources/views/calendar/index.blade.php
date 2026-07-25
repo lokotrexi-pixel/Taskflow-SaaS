@@ -93,7 +93,7 @@ $events = $tasks->map(function ($task) {
 
                         <div class="text-sm text-gray-300 mt-2">
 
-                            📅 {{ \Carbon\Carbon::parse($task->deadline)->format('d M Y') }}
+                            {{ \Carbon\Carbon::parse($task->deadline)->format('d M Y') }}
 
                         </div>
 

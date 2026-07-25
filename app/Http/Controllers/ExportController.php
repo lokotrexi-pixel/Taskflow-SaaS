@@ -21,6 +21,7 @@ class ExportController extends Controller
         $workspaces = Workspace::where('user_id', $user->id)
             ->with(['projects:id,workspace_id,name,status', 'projects.tasks:id,project_id,title,status'])
             ->orderBy('name')
+            ->limit(200)
             ->get(['id', 'user_id', 'name', 'is_premium']);
 
         $pdf = Pdf::loadView('exports.workspace', [

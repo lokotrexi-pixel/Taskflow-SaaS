@@ -39,7 +39,7 @@ class CalendarController extends Controller
                 ->route('workspaces.index')
                 ->with(
                     'error',
-                    'Pilih Workspace terlebih dahulu.'
+                    'Please select a workspace first.'
                 );
 
         }

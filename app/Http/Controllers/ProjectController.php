@@ -44,8 +44,8 @@ class ProjectController extends Controller
         if (!$workspaceId) {
 
             return redirect()
-                ->route('workspaces.index')
-                ->with('error', 'Pilih Workspace terlebih dahulu.');
+            ->route('workspaces.index')
+            ->with('error', 'Please select a workspace first.');
 
         }
 
@@ -90,8 +90,8 @@ class ProjectController extends Controller
         if (!$workspaceId) {
 
             return redirect()
-                ->route('workspaces.index')
-                ->with('error', 'Pilih Workspace terlebih dahulu.');
+            ->route('workspaces.index')
+            ->with('error', 'Please select a workspace first.');
 
         }
 
@@ -126,7 +126,7 @@ class ProjectController extends Controller
         $request->validate([
             'name' => 'required|max:255',
             'description' => 'nullable',
-            'status' => 'required',
+            'status' => 'required|in:active,archived',
         ]);
 
 
@@ -140,7 +140,7 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('success', 'Project berhasil ditambahkan.');
+            ->with('success', 'Project added successfully.');
     }
 
 
@@ -224,9 +224,8 @@ class ProjectController extends Controller
         $request->validate([
             'name' => 'required|max:255',
             'description' => 'nullable',
-            'status' => 'required',
+            'status' => 'required|in:active,archived',
         ]);
-
 
         $project->update([
             'name' => $request->name,
@@ -237,7 +236,7 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('success', 'Project berhasil diupdate.');
+            ->with('success', 'Project updated successfully.');
     }
 
 
@@ -268,6 +267,6 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('success', 'Project berhasil dihapus.');
+            ->with('success', 'Project deleted successfully.');
     }
 }
