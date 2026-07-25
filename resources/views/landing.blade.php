@@ -26,10 +26,11 @@
 
         <div class="h-20 flex items-center justify-between">
 
-            <a href="/" class="text-3xl font-extrabold gradient-text">
+            <a href="/" class="text-2xl sm:text-3xl font-extrabold gradient-text">
                 TaskFlow
             </a>
 
+            {{-- Desktop Nav --}}
             <div class="hidden lg:flex items-center gap-8 font-medium">
 
                 <a href="#features" class="text-slate-300 hover:text-white transition">
@@ -62,6 +63,16 @@
 
             </div>
 
+            {{-- Mobile Hamburger --}}
+            <button
+                class="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-white">
+
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+
+            </button>
+
         </div>
 
     </div>
@@ -70,7 +81,7 @@
 
 <!-- ================= HERO ================= -->
 
-<section class="pt-40 pb-32 overflow-hidden relative">
+<section class="pt-28 sm:pt-40 pb-20 sm:pb-32 overflow-hidden relative">
     <div class="blur-circle bg-blue-500 top-0 left-0"></div>
 
 <div class="blur-circle bg-indigo-500 bottom-0 right-0"></div>
@@ -90,7 +101,7 @@ class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-blue-300
 
                 </span>
 
-                <h1 class="hero-title text-6xl lg:text-7xl font-extrabold leading-tight">
+                <h1 class="hero-title text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-tight">
 
                     Organize your
 
@@ -107,7 +118,7 @@ class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-blue-300
 
                 </h1>
 
-                <p class="hero-text mt-8 text-xl leading-9 text-slate-400">
+                <p class="hero-text mt-6 sm:mt-8 text-base sm:text-xl leading-7 sm:leading-9 text-slate-400">
 
                     TaskFlow helps students, freelancers and teams
                     manage projects, deadlines and daily work with
@@ -115,7 +126,7 @@ class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-blue-300
 
                 </p>
 
-                <div class="flex gap-5 mt-12">
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 mt-8 sm:mt-12">
 
                     <a href="{{ route('register') }}"
 class="btn-primary">
@@ -151,7 +162,7 @@ class="btn-secondary">
 </section>
 <!-- ================= FEATURES ================= -->
 
-<section id="features" class="py-32">
+<section id="features" class="py-20 sm:py-32">
 
     <div class="max-w-7xl mx-auto px-6">
 
@@ -178,11 +189,11 @@ class="btn-secondary">
 
         </div>
 
-        <div class="grid lg:grid-cols-3 gap-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
 
             <!-- Workspace -->
 
-            <div class="glass-card card-hover reveal p-10">
+            <div class="glass-card card-hover reveal p-6 sm:p-10">
 
                 <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
@@ -207,7 +218,7 @@ class="btn-secondary">
 
             <!-- Project -->
 
-            <div class="glass-card card-hover reveal p-10">
+            <div class="glass-card card-hover reveal p-6 sm:p-10">
 
                 <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
@@ -232,7 +243,7 @@ class="btn-secondary">
 
 <!-- Task -->
 
-<div class="glass-card card-hover reveal p-10">
+<div class="glass-card card-hover reveal p-6 sm:p-10">
 
     <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
@@ -263,7 +274,7 @@ class="btn-secondary">
 
 <!-- ================= WORKFLOW ================= -->
 
-<section id="workflow" class="py-32">
+<section id="workflow" class="py-20 sm:py-32">
 
     <div class="max-w-7xl mx-auto px-6">
 
@@ -289,13 +300,13 @@ class="btn-secondary">
 
         </div>
 
-        <div class="relative grid lg:grid-cols-3 gap-10">
+        <div class="relative grid sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-6 sm:p-10">
 
            <div class="hidden lg:block absolute top-14 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-white/10"></div>
 
             <!-- STEP 1 -->
 
-            <div class="glass-card reveal p-10 text-center">
+            <div class="glass-card reveal p-6 sm:p-10 text-center">
 
                 <div class="mx-auto w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold shadow-xl">
 
@@ -323,7 +334,7 @@ class="btn-secondary">
 
             <!-- STEP 2 -->
 
-            <div class="glass-card reveal p-10 text-center">
+            <div class="glass-card reveal p-6 sm:p-10 text-center">
 
                 <div class="mx-auto w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold shadow-xl">
 
@@ -351,7 +362,7 @@ class="btn-secondary">
 
             <!-- STEP 3 -->
 
-            <div class="glass-card reveal p-10 text-center">
+            <div class="glass-card reveal p-6 sm:p-10 text-center">
 
                 <div class="mx-auto w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold shadow-xl">
 
@@ -384,7 +395,7 @@ class="btn-secondary">
 </section>
 <!-- ================= PRICING ================= -->
 
-<section id="pricing" class="py-32">
+<section id="pricing" class="py-20 sm:py-32">
 
     <div class="max-w-7xl mx-auto px-6">
 
@@ -404,11 +415,11 @@ class="btn-secondary">
 
         </div>
 
-        <div class="grid lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+        <div class="grid sm:grid-cols-2 gap-6 sm:gap-6 sm:p-10 max-w-5xl mx-auto">
 
             <!-- BASIC -->
 
-            <div class="glass-card reveal p-10">
+            <div class="glass-card reveal p-6 sm:p-6 sm:p-10">
 
                 <h3 class="text-3xl font-bold">
                     Basic
@@ -455,7 +466,7 @@ class="btn-secondary">
 
             <!-- PREMIUM -->
 
-            <div class="reveal rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-2xl p-10 relative hover:scale-105 transition duration-300">
+            <div class="reveal rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-2xl p-6 sm:p-10 relative hover:scale-105 transition duration-300">
 
                 <span class="absolute top-5 right-5 bg-yellow-300 text-black px-4 py-1 rounded-full text-sm font-bold">
                     MOST POPULAR
@@ -518,7 +529,7 @@ class="btn-secondary">
 
 <!-- ================= CTA ================= -->
 
-<section id="about" class="py-32">
+<section id="about" class="py-20 sm:py-32">
     
 <div class="glass-card max-w-5xl mx-auto px-10 py-16 text-center">
 
