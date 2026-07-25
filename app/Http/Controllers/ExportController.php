@@ -10,22 +10,22 @@ class ExportController extends Controller
 {
     public function workspace()
     {
-        // Hanya Premium yang boleh export
-        if (!Auth::user()->is_premium) {
+        $user = Auth::user();
+
+        if (!$user->is_premium) {
             return redirect()
                 ->route('pricing.index')
                 ->with('error', 'Export PDF is a Premium feature.');
         }
 
-        // Ambil semua workspace milik user beserta project dan task
-        $workspaces = Workspace::with(['projects.tasks'])
-            ->where('user_id', Auth::id())
-            ->get();
+        $workspaces = Workspace::where('user_id', $user->id)
+            ->with(['projects:id,workspace_id,name,status', 'projects.tasks:id,project_id,title,status'])
+            ->orderBy('name')
+            ->get(['id', 'user_id', 'name', 'is_premium']);
 
-        // Generate PDF
         $pdf = Pdf::loadView('exports.workspace', [
             'workspaces' => $workspaces,
-            'user' => Auth::user(),
+            'user' => $user,
         ]);
 
         return $pdf->download('workspace-report.pdf');

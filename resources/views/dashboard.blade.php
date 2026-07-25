@@ -1,7 +1,7 @@
 
 <x-app-layout>
 
-<div class="max-w-7xl mx-auto py-10 px-6">
+<div class="max-w-7xl mx-auto py-10 px-6" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 50)">
 
 
     {{-- PREMIUM UNLOCK ANIMATION --}}
@@ -133,6 +133,11 @@
         <!-- WORKSPACE -->
 
         <a href="{{ route('workspaces.index') }}"
+           x-show="loaded"
+           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter-start="opacity-0 translate-y-4"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           x-transition:enter-delay="0ms"
            class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
 
             <h2 class="text-xl font-bold text-white">
@@ -151,6 +156,11 @@
         <!-- PROJECT -->
 
         <a href="{{ route('projects.index') }}"
+           x-show="loaded"
+           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter-start="opacity-0 translate-y-4"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           x-transition:enter-delay="100ms"
            class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
 
 
@@ -172,6 +182,11 @@
         <!-- TASK -->
 
         <a href="{{ route('tasks.index') }}"
+           x-show="loaded"
+           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter-start="opacity-0 translate-y-4"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           x-transition:enter-delay="200ms"
            class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
 
             <h2 class="text-xl font-bold text-white">
@@ -192,6 +207,11 @@
 @if($isPremium)
 
 <a href="{{ route('calendar.index') }}"
+   x-show="loaded"
+   x-transition:enter="transition ease-out duration-500"
+   x-transition:enter-start="opacity-0 translate-y-4"
+   x-transition:enter-end="opacity-100 translate-y-0"
+   x-transition:enter-delay="250ms"
    class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300">
 
     <h2 class="text-xl font-bold text-white">
@@ -207,6 +227,11 @@
 @else
 
 <a href="{{ route('pricing.index') }}"
+   x-show="loaded"
+   x-transition:enter="transition ease-out duration-500"
+   x-transition:enter-start="opacity-0 translate-y-4"
+   x-transition:enter-end="opacity-100 translate-y-0"
+   x-transition:enter-delay="250ms"
    class="bg-[#111827]/70 border-2 border-dashed border-gray-600 backdrop-blur-xl p-6 rounded-xl hover:border-indigo-500 transition-all duration-300">
 
     <h2 class="text-xl font-bold text-gray-300">
@@ -224,6 +249,11 @@
         <!-- PREMIUM -->
 
         <a href="{{ route('pricing.index') }}"
+           x-show="loaded"
+           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter-start="opacity-0 translate-y-4"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           x-transition:enter-delay="300ms"
            class="bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl shadow-indigo-500/30 hover:scale-[1.02] transition-all duration-300">
 
 
@@ -270,7 +300,12 @@
     <!-- QUICK STATS -->
      @if($isPremium)
 
-<div class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
+<div x-show="loaded"
+     x-transition:enter="transition ease-out duration-700"
+     x-transition:enter-start="opacity-0 translate-y-6"
+     x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:enter-delay="350ms"
+     class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
     <h2 class="text-lg font-bold text-white mb-5">
         📊 Advanced Analytics
     </h2>
@@ -304,7 +339,12 @@
 
 @endif
 
-    <div class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
+    <div x-show="loaded"
+         x-transition:enter="transition ease-out duration-700"
+         x-transition:enter-start="opacity-0 translate-y-6"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:enter-delay="450ms"
+         class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
 
 
         <h2 class="font-bold text-lg text-white mb-4">
@@ -385,7 +425,12 @@
 
 @if($isPremium)
 
-<div class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
+<div x-show="loaded"
+     x-transition:enter="transition ease-out duration-700"
+     x-transition:enter-start="opacity-0 translate-y-6"
+     x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:enter-delay="500ms"
+     class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6">
 
     <h2 class="text-lg font-bold text-white mb-5">
         🕒 Recent Activity
@@ -435,7 +480,12 @@
 
 @else
 
-<div class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6 text-center">
+<div x-show="loaded"
+     x-transition:enter="transition ease-out duration-700"
+     x-transition:enter-start="opacity-0 translate-y-6"
+     x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:enter-delay="500ms"
+     class="mt-8 bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl shadow-xl p-6 text-center">
 
     <h2 class="text-lg font-bold text-white">
         🕒 Activity Timeline

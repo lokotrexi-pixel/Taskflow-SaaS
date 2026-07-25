@@ -18,16 +18,6 @@
         'resources/js/app.js'
     ])
 
-    @php
-        use Illuminate\Support\Facades\Auth;
-
-        $navbarWorkspaces = Auth::check()
-            ? \App\Models\Workspace::where('user_id', Auth::id())->get()
-            : collect();
-
-        $activeWorkspace = session('active_workspace_id');
-    @endphp
-
 </head>
 
 <body class="font-[Inter] bg-[#09090F] text-white antialiased">

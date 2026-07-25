@@ -11,90 +11,65 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Ambil semua workspace user
-        $workspaces = Workspace::where('user_id', Auth::id())->get();
+        $user = Auth::user();
+        $workspaces = Workspace::where('user_id', $user->id)->get();
 
-        $isPremium = Auth::user()->is_premium;
+        $isPremium = $user->is_premium;
 
-        // Set default workspace jika belum ada
         if (!session()->has('active_workspace_id') && $workspaces->count() > 0) {
-
             $defaultWorkspace = $isPremium
                 ? $workspaces->first()
                 : $workspaces->where('is_premium', false)->first();
 
             if ($defaultWorkspace) {
-                session([
-                    'active_workspace_id' => $defaultWorkspace->id
-                ]);
+                session(['active_workspace_id' => $defaultWorkspace->id]);
             }
         }
 
         $activeWorkspaceId = session('active_workspace_id');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Validasi Active Workspace
-        |--------------------------------------------------------------------------
-        */
-
         $activeWorkspace = Workspace::where('id', $activeWorkspaceId)
-            ->where('user_id', Auth::id())
+            ->where('user_id', $user->id)
             ->first();
 
-        // Jika workspace aktif tidak ada ATAU Premium saat user Basic
         if (
             !$activeWorkspace ||
             (!$isPremium && $activeWorkspace->is_premium)
         ) {
-
-            $activeWorkspace = Workspace::where('user_id', Auth::id())
+            $activeWorkspace = Workspace::where('user_id', $user->id)
                 ->where('is_premium', false)
                 ->orderBy('id')
                 ->first();
 
             if ($activeWorkspace) {
-
-                session([
-                    'active_workspace_id' => $activeWorkspace->id
-                ]);
-
+                session(['active_workspace_id' => $activeWorkspace->id]);
                 $activeWorkspaceId = $activeWorkspace->id;
-
             } else {
-
                 session()->forget('active_workspace_id');
                 $activeWorkspaceId = null;
-
             }
         }
-
-        /*
-        |--------------------------------------------------------------------------
-        | Workspace Aktif
-        |--------------------------------------------------------------------------
-        */
 
         $activeWorkspaceIds = $workspaces
             ->when($activeWorkspaceId, fn ($q) => $q->where('id', $activeWorkspaceId))
             ->pluck('id');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Project Aktif
-        |--------------------------------------------------------------------------
-        */
-
         $projectIds = Project::whereIn('workspace_id', $activeWorkspaceIds)
             ->pluck('id');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Statistik
-        |--------------------------------------------------------------------------
-        */
+        $stats = Task::whereIn('project_id', $projectIds)
+            ->selectRaw('
+                COUNT(*) as total,
+                SUM(CASE WHEN status = "todo" THEN 1 ELSE 0 END) as todo,
+                SUM(CASE WHEN status = "doing" THEN 1 ELSE 0 END) as doing,
+                SUM(CASE WHEN status = "done" THEN 1 ELSE 0 END) as done
+            ')
+            ->first();
 
-        $totalWorkspace = $workspaces->count();
+        $totalTask = $stats->total ?? 0;
+        $todoTask = $stats->todo ?? 0;
+        $doingTask = $stats->doing ?? 0;
+        $doneTask = $stats->done ?? 0;
 
         $totalProject = Project::whereIn('workspace_id', $activeWorkspaceIds)
             ->count();
@@ -107,84 +82,33 @@ class DashboardController extends Controller
             ->where('status', 'archived')
             ->count();
 
-        $totalTask = Task::whereIn('project_id', $projectIds)
-            ->count();
+        $totalWorkspace = $workspaces->count();
 
-        $todoTask = Task::whereIn('project_id', $projectIds)
-            ->where('status', 'todo')
-            ->count();
+        $recentProjects = Project::whereIn('workspace_id', $activeWorkspaceIds)
+            ->latest()
+            ->take(5)
+            ->get(['id', 'name', 'created_at']);
 
-        $doingTask = Task::whereIn('project_id', $projectIds)
-            ->where('status', 'doing')
-            ->count();
+        $recentTasks = Task::whereIn('project_id', $projectIds)
+            ->latest()
+            ->take(5)
+            ->get(['id', 'title', 'created_at']);
 
-        $doneTask = Task::whereIn('project_id', $projectIds)
-            ->where('status', 'done')
-            ->count();
-
-        /*
-|--------------------------------------------------------------------------
-| Recent Data
-|--------------------------------------------------------------------------
-*/
-
-$recentProjects = Project::whereIn('workspace_id', $activeWorkspaceIds)
-    ->latest()
-    ->take(5)
-    ->get();
-
-$recentTasks = Task::whereIn('project_id', $projectIds)
-    ->latest()
-    ->take(5)
-    ->get();
-
-/*
-|--------------------------------------------------------------------------
-| Activity Timeline
-|--------------------------------------------------------------------------
-*/
-
-$activities = collect()
-
-    ->merge(
-
-        $recentProjects->map(function ($project) {
-
-            return [
+        $activities = $recentProjects->map(fn ($p) => [
                 'type' => 'project',
-                'title' => $project->name,
-                'time' => $project->created_at,
-            ];
-
-        })
-
-    )
-
-    ->merge(
-
-        $recentTasks->map(function ($task) {
-
-            return [
+                'title' => $p->name,
+                'time' => $p->created_at,
+            ])
+            ->merge($recentTasks->map(fn ($t) => [
                 'type' => 'task',
-                'title' => $task->title,
-                'time' => $task->created_at,
-            ];
-
-        })
-
-    )
-
-    ->sortByDesc('time')
-    ->take(8);
-
-        /*
-        |--------------------------------------------------------------------------
-        | Premium Animation
-        |--------------------------------------------------------------------------
-        */
+                'title' => $t->title,
+                'time' => $t->created_at,
+            ]))
+            ->sortByDesc('time')
+            ->take(8)
+            ->values();
 
         $premiumAnimation = session('premium_animation', false);
-
         if ($premiumAnimation) {
             session()->forget('premium_animation');
         }
@@ -192,21 +116,17 @@ $activities = collect()
         return view('dashboard', compact(
             'workspaces',
             'activeWorkspaceId',
-
             'totalWorkspace',
             'totalProject',
             'activeProject',
             'archivedProject',
-
             'totalTask',
             'todoTask',
             'doingTask',
             'doneTask',
-
             'recentProjects',
             'recentTasks',
             'activities',
-
             'isPremium',
             'premiumAnimation'
         ));
