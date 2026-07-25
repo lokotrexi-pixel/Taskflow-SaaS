@@ -10,12 +10,15 @@ use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
-    
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
 
-/**
- * Display a listing of the resource.
- */
-public function index(Request $request)
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
 {
     $workspaceId = session('active_workspace_id');
 
@@ -288,6 +291,7 @@ public function create()
      */
     public function show(Task $task)
     {
+        $task->load('project.workspace');
         $workspaceId = session('active_workspace_id');
 
 
@@ -313,7 +317,7 @@ public function create()
 
 
 
-        $task->load('project.workspace');
+        $task->load('project');
 
 
         return view('tasks.show', compact('task'));
@@ -326,6 +330,7 @@ public function create()
      */
     public function edit(Task $task)
     {
+        $task->load('project.workspace');
         $workspaceId = session('active_workspace_id');
 
 
@@ -373,6 +378,7 @@ public function create()
      */
     public function update(Request $request, Task $task)
     {
+        $task->load('project.workspace');
         $workspaceId = session('active_workspace_id');
 
 
@@ -456,6 +462,7 @@ public function create()
      */
     public function destroy(Task $task)
     {
+        $task->load('project.workspace');
         $workspaceId = session('active_workspace_id');
 
 

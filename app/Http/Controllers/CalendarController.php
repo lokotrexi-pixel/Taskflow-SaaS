@@ -7,13 +7,20 @@ use Illuminate\Support\Facades\Auth;
 
 class CalendarController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display Calendar View.
      */
     public function index()
     {
-        // Premium Only
-        if (!Auth::user()->is_premium) {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        if (!$user->is_premium) {
 
             return redirect()
                 ->route('pricing.index')
@@ -50,11 +57,11 @@ class CalendarController extends Controller
             })
 
             ->whereNotNull('deadline')
-->whereDate('deadline', '>=', now())
+            ->whereDate('deadline', '>=', now())
 
             ->orderBy('deadline')
 
-            ->get();
+            ->paginate(50);
 
         return view('calendar.index', compact('tasks'));
     }

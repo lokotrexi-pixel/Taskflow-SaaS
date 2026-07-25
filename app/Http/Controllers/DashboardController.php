@@ -75,10 +75,8 @@ class DashboardController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $activeWorkspaceIds = Workspace::where('user_id', Auth::id())
-            ->when($activeWorkspaceId, function ($query) use ($activeWorkspaceId) {
-                $query->where('id', $activeWorkspaceId);
-            })
+        $activeWorkspaceIds = $workspaces
+            ->when($activeWorkspaceId, fn ($q) => $q->where('id', $activeWorkspaceId))
             ->pluck('id');
 
         /*
