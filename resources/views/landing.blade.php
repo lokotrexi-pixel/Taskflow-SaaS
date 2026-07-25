@@ -140,27 +140,7 @@ class="btn-secondary">
 
     <div class="hero-image hero-dashboard">
 
-        <div id="robot3d">
-
-            <div class="robot-3d">
-
-                <div class="robot-head"></div>
-
-                <div class="robot-body"></div>
-
-                <div class="robot-arm left"></div>
-
-                <div class="robot-arm right"></div>
-
-                <div class="robot-leg left"></div>
-
-                <div class="robot-leg right"></div>
-
-                <div class="robot-glow-ring"></div>
-
-            </div>
-
-        </div>
+        <div id="robot3d"></div>
 
     </div>
 
