@@ -69,36 +69,6 @@
 
 </div>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-
-        if (!document.startViewTransition) return;
-
-        document.querySelectorAll('a').forEach(link => {
-
-            const url = new URL(link.href);
-
-            if (
-                url.origin === window.location.origin &&
-                !link.href.includes('#')
-            ) {
-
-                link.addEventListener('click', e => {
-
-                    e.preventDefault();
-
-                    document.startViewTransition(() => {
-                        window.location.href = link.href;
-                    });
-
-                });
-
-            }
-
-        });
-
-    });
-</script>
 </body>
 
 </html>
