@@ -43,28 +43,6 @@ window.lenis = lenis;
 
 /*
 |--------------------------------------------------------------------------
-| Anchor Links
-|--------------------------------------------------------------------------
-*/
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const target = document.querySelector(targetId);
-        if (target) {
-            e.preventDefault();
-            lenis.scrollTo(target, {
-                offset: -80,
-                duration: 1.2
-            });
-        }
-    });
-});
-
-/*
-|--------------------------------------------------------------------------
 | Global Animation
 |--------------------------------------------------------------------------
 */
@@ -151,4 +129,3 @@ if(hero){
     });
 
 }
-
