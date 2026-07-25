@@ -80,7 +80,7 @@
         </div>
 
         {{-- Button --}}
-        <div class="flex items-center gap-3">
+        <div class="flex flex-col sm:flex-row items-center gap-3">
 
             <button
                 type="submit"

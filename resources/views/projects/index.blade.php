@@ -17,7 +17,7 @@
 
         </div>
 
-        <div class="flex gap-3">
+        <div class="flex flex-col sm:flex-row gap-3">
 
             <a href="{{ route('dashboard') }}"
                class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition btn-press">
@@ -49,7 +49,7 @@
     @endif
 
     {{-- Table --}}
-    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl animate-fade-in-up stagger-2">
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl overflow-x-auto animate-fade-in-up stagger-2">
 
         <table class="w-full">
 
@@ -57,19 +57,19 @@
 
                 <tr>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Project
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Workspace
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Status
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Action
                     </th>
 
@@ -83,7 +83,7 @@
 
                 <tr class="border-t border-gray-700 hover:bg-white/5 transition">
 
-                    <td class="px-6 py-4">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4">
 
                             <a href="{{ route('projects.show', $project->id) }}"
                                class="font-semibold text-white hover:text-indigo-400 transition btn-press">
@@ -94,13 +94,13 @@
 
                     </td>
 
-                    <td class="px-6 py-4 text-gray-400">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4 text-gray-400">
 
                         {{ $project->workspace->name ?? '-' }}
 
                     </td>
 
-                    <td class="px-6 py-4">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4">
 
                         @if($project->status == 'active')
 
@@ -122,7 +122,7 @@
 
                     </td>
 
-                    <td class="px-6 py-4">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4">
 
                         <div class="flex items-center gap-2">
 

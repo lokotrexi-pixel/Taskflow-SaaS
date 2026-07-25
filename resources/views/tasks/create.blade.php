@@ -26,7 +26,7 @@
                 You need to create a project before adding a task.
             </p>
 
-            <div class="flex gap-3">
+            <div class="flex flex-col sm:flex-row gap-3">
 
                 <a href="{{ route('projects.create') }}"
                    class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white hover:scale-105 transition">
@@ -157,7 +157,7 @@
 
         </div>
 
-        <div class="flex gap-3">
+        <div class="flex flex-col sm:flex-row gap-3">
 
             <button
                 type="submit"

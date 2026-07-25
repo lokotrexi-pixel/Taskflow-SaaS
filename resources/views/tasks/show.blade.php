@@ -144,7 +144,7 @@
     </div>
 
     {{-- Bottom Action --}}
-    <div class="mt-8 flex flex-wrap gap-3">
+    <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
 
         <a href="{{ route('tasks.index') }}"
            class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition">

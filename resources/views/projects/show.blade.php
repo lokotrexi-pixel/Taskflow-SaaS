@@ -29,7 +29,7 @@
     {{-- Info --}}
     <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl p-8 mb-8 animate-fade-in-up stagger-2">
 
-        <div class="grid md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <div>
 
@@ -90,7 +90,7 @@
     </div>
 
     {{-- Task List --}}
-    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl animate-fade-in-up stagger-3">
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl overflow-x-auto animate-fade-in-up stagger-3">
 
         <div class="px-6 py-5 border-b border-gray-700">
 
@@ -108,19 +108,19 @@
 
                 <tr>
 
-                    <th class="px-6 py-4 text-left text-gray-300">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300">
                         Task
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300">
                         Status
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300">
                         Deadline
                     </th>
 
-                    <th class="px-6 py-4 text-center text-gray-300">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-center text-gray-300">
                         Action
                     </th>
 
@@ -134,25 +134,25 @@
 
                 <tr class="border-t border-gray-700 hover:bg-white/5 transition">
 
-                    <td class="px-6 py-4 text-white">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4 text-white">
 
                         {{ $task->title }}
 
                     </td>
 
-                    <td class="px-6 py-4 text-gray-300">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4 text-gray-300">
 
                         {{ ucfirst($task->status) }}
 
                     </td>
 
-                    <td class="px-6 py-4 text-gray-400">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4 text-gray-400">
 
                         {{ $task->deadline ?? '-' }}
 
                     </td>
 
-                    <td class="px-6 py-4 text-center">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4 text-center">
 
                         <a href="{{ route('tasks.show',$task->id) }}"
                            class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition">

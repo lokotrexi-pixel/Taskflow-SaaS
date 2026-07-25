@@ -51,7 +51,7 @@ $events = $tasks->map(function ($task) {
 
     </div>
 
-    <div class="grid lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
 
         {{-- Calendar --}}
         <div class="lg:col-span-3">

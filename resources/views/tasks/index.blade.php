@@ -17,7 +17,7 @@
 
         </div>
 
-        <div class="flex gap-3">
+        <div class="flex flex-col sm:flex-row gap-3">
 
             <a href="{{ route('dashboard') }}"
                class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition btn-press animate-fade-in-up stagger-2">
@@ -55,7 +55,7 @@
           action="{{ route('tasks.index') }}"
           class="mb-8 animate-fade-in-up stagger-3">
 
-        <div class="grid md:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
 
             <input
                 type="text"
@@ -145,7 +145,7 @@
     @endif
 
     {{-- Table --}}
-    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl animate-fade-in-up stagger-4">
+    <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl overflow-hidden shadow-xl overflow-x-auto animate-fade-in-up stagger-4">
 
         <table class="w-full">
 
@@ -153,23 +153,23 @@
 
                 <tr>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Title
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Project
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Status
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Deadline
                     </th>
 
-                    <th class="px-6 py-4 text-left text-gray-300 font-semibold">
+                    <th class="px-4 py-3 sm:px-6 sm:py-4 text-left text-gray-300 font-semibold">
                         Action
                     </th>
 
@@ -183,15 +183,15 @@
 
                 <tr class="border-t border-gray-700 hover:bg-white/5 transition animate-fade-in-up" style="animation-delay: {{ $loop->index * 0.03 }}s;">
 
-                    <td class="px-6 py-4 font-semibold text-white">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4 font-semibold text-white">
                         {{ $task->title }}
                     </td>
 
-                    <td class="px-6 py-4 text-gray-400">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4 text-gray-400">
                         {{ $task->project->name ?? '-' }}
                     </td>
 
-                    <td class="px-6 py-4">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4">
 
                         @if($task->status == 'todo')
 
@@ -221,7 +221,7 @@
 
                     </td>
 
-                    <td class="px-6 py-4">
+                    <td class="px-4 py-3 sm:px-6 sm:py-4">
                     
                     @if($task->deadline)
 
@@ -290,8 +290,8 @@
 
 </td>
 
-<td class="px-6 py-4">
-
+<td class="px-4 py-3 sm:px-6 sm:py-4">
+ 
     <div class="flex items-center gap-2">
 
         <a href="{{ route('tasks.show', $task->id) }}"

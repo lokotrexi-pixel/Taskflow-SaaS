@@ -2,7 +2,7 @@
 
     <div class="max-w-7xl mx-auto py-8" x-data="{ loaded: true }" x-init="setTimeout(() => loaded = true, 30)">
 
-        <div class="flex justify-between items-center mb-8 animate-fade-in-up stagger-1">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 animate-fade-in-up stagger-1">
 
             <div>
 
@@ -17,7 +17,7 @@
         </div>
 
         {{-- Stats --}}
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 animate-fade-in-up stagger-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8 animate-fade-in-up stagger-2">
 
             <div class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl rounded-xl p-6 text-center">
 
@@ -72,7 +72,7 @@
 
         </div>
 
-        <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl overflow-hidden animate-fade-in-up stagger-4">
+        <div class="bg-[#111827]/80 border border-gray-700 rounded-2xl backdrop-blur-xl shadow-xl overflow-hidden overflow-x-auto animate-fade-in-up stagger-4">
 
             <table class="w-full">
 
@@ -80,15 +80,15 @@
 
                     <tr>
 
-                        <th class="text-left px-6 py-4 text-gray-300 font-semibold">
+                        <th class="text-left px-4 py-3 sm:px-6 sm:py-4 text-gray-300 font-semibold">
                             Project
                         </th>
 
-                        <th class="text-left px-6 py-4 text-gray-300 font-semibold">
+                        <th class="text-left px-4 py-3 sm:px-6 sm:py-4 text-gray-300 font-semibold">
                             Status
                         </th>
 
-                        <th class="text-center px-6 py-4 text-gray-300 font-semibold">
+                        <th class="text-center px-4 py-3 sm:px-6 sm:py-4 text-gray-300 font-semibold">
                             Action
                         </th>
 
@@ -102,11 +102,11 @@
 
                     <tr class="border-t border-gray-700 hover:bg-white/5 transition">
 
-                        <td class="px-6 py-4 text-white">
+                        <td class="px-4 py-3 sm:px-6 sm:py-4 text-white">
                             {{ $project->name }}
                         </td>
 
-                        <td class="px-6 py-4">
+                        <td class="px-4 py-3 sm:px-6 sm:py-4">
 
                             @if($project->status == 'active')
 
@@ -128,7 +128,7 @@
 
                         </td>
 
-                        <td class="px-6 py-4 text-center">
+                        <td class="px-4 py-3 sm:px-6 sm:py-4 text-center">
 
                             <a
                                 href="{{ route('projects.show',$project->id) }}"

@@ -27,7 +27,7 @@
                 Please create a project first.
             </p>
 
-            <div class="flex gap-3 mt-6">
+            <div class="flex flex-col sm:flex-row gap-3 mt-6">
 
                 <a href="{{ route('projects.create') }}"
                    class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white hover:scale-105 transition">
@@ -157,7 +157,7 @@
                     </div>
 
         {{-- Button --}}
-        <div class="flex items-center gap-3">
+        <div class="flex flex-col sm:flex-row items-center gap-3">
 
             <button
                 type="submit"
