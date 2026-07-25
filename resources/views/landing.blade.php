@@ -140,69 +140,23 @@ class="btn-secondary">
 
     <div class="hero-image hero-dashboard">
 
-        <div class="relative w-full h-full">
+        <div id="robot3d">
 
-            {{-- Dashboard Mockup --}}
-            <div class="absolute inset-0 flex items-center justify-center">
+            <div class="robot-3d">
 
-                <div class="w-full max-w-md bg-[#111827]/90 border border-gray-700 rounded-2xl shadow-2xl p-6 space-y-4">
+                <div class="robot-head"></div>
 
-                    {{-- Header --}}
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <div class="text-lg font-bold text-white">Dashboard</div>
-                            <div class="text-xs text-gray-400">Welcome back, User</div>
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 text-sm">👤</div>
-                    </div>
+                <div class="robot-body"></div>
 
-                    {{-- Stats --}}
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="bg-white/5 rounded-xl p-3 text-center">
-                            <div class="text-xs text-gray-400">Workspace</div>
-                            <div class="text-xl font-bold text-white">3</div>
-                        </div>
-                        <div class="bg-white/5 rounded-xl p-3 text-center">
-                            <div class="text-xs text-gray-400">Projects</div>
-                            <div class="text-xl font-bold text-white">12</div>
-                        </div>
-                        <div class="bg-white/5 rounded-xl p-3 text-center">
-                            <div class="text-xs text-gray-400">Tasks</div>
-                            <div class="text-xl font-bold text-white">48</div>
-                        </div>
-                    </div>
+                <div class="robot-arm left"></div>
 
-                    {{-- Progress Bar --}}
-                    <div class="bg-white/5 rounded-xl p-4">
-                        <div class="flex justify-between text-sm mb-2">
-                            <span class="text-gray-300">Progress</span>
-                            <span class="text-indigo-400 font-semibold">75%</span>
-                        </div>
-                        <div class="w-full bg-gray-700 rounded-full h-2">
-                            <div class="bg-gradient-to-r from-indigo-500 to-blue-500 h-2 rounded-full" style="width: 75%"></div>
-                        </div>
-                    </div>
+                <div class="robot-arm right"></div>
 
-                    {{-- Task List --}}
-                    <div class="space-y-2">
-                        <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3">
-                            <div class="w-2 h-2 rounded-full bg-green-400"></div>
-                            <span class="text-sm text-gray-300 flex-1">Design System</span>
-                            <span class="text-xs text-green-400">Done</span>
-                        </div>
-                        <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3">
-                            <div class="w-2 h-2 rounded-full bg-blue-400"></div>
-                            <span class="text-sm text-gray-300 flex-1">API Integration</span>
-                            <span class="text-xs text-blue-400">Doing</span>
-                        </div>
-                        <div class="flex items-center gap-3 bg-white/5 rounded-xl p-3">
-                            <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
-                            <span class="text-sm text-gray-300 flex-1">Documentation</span>
-                            <span class="text-xs text-yellow-400">Todo</span>
-                        </div>
-                    </div>
+                <div class="robot-leg left"></div>
 
-                </div>
+                <div class="robot-leg right"></div>
+
+                <div class="robot-glow-ring"></div>
 
             </div>
 
