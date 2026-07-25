@@ -96,46 +96,49 @@
 
         <!-- PREMIUM -->
 
-        <div class="bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6]
-border border-indigo-400/30
-backdrop-blur-xl
-rounded-2xl
-shadow-2xl
-shadow-indigo-500/30
-p-8
-flex flex-col">
+        <div class="relative bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6]
+                    border border-indigo-400/30
+                    backdrop-blur-xl
+                    rounded-2xl
+                    shadow-2xl
+                    shadow-indigo-500/30
+                    p-8
+                    flex flex-col">
 
+            <span class="absolute top-5 right-5 bg-yellow-300 text-black px-4 py-1 rounded-full text-sm font-bold">
+                MOST POPULAR
+            </span>
 
-            <h2 class="text-2xl font-bold">
+            <h2 class="text-2xl font-bold text-white">
                 Premium
             </h2>
 
 
-            <p class="mb-6">
+            <p class="mb-6 text-indigo-100">
                 Rp49.000 / month
             </p>
 
 
 
-            <ul class="space-y-3">
+            <ul class="space-y-3 text-white">
 
-    <li>🚀 Unlimited Workspaces</li>
+                <li>🚀 Unlimited Workspaces</li>
 
-    <li>🚀 Unlimited Projects</li>
+                <li>🚀 Unlimited Projects</li>
 
-    <li>🚀 Unlimited Tasks</li>
+                <li>🚀 Unlimited Tasks</li>
 
-    <li>📊 Advanced Analytics</li>
+                <li>📊 Advanced Analytics</li>
 
-    <li>🕒 Activity Timeline</li>
+                <li>🕒 Activity Timeline</li>
 
-    <li>🔍 Advanced Search & Filter</li>
+                <li>🔍 Advanced Search & Filter</li>
 
-    <li>📅 Calendar View</li>
+                <li>📅 Calendar View</li>
 
-    <li>📄 Export PDF</li>
+                <li>📄 Export PDF</li>
 
-</ul>
+            </ul>
 
 
 
