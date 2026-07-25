@@ -110,6 +110,7 @@
             </select>
 
             <button
+                type="submit"
                 class="rounded-xl bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] text-white font-semibold hover:scale-105 transition">
 
                 🔍 Filter
