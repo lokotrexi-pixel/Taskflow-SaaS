@@ -131,11 +131,11 @@
 
         <a href="{{ route('workspaces.index') }}"
            x-show="loaded"
-           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter="transition ease-out duration-[900ms]"
            x-transition:enter-start="opacity-0 translate-y-4"
            x-transition:enter-end="opacity-100 translate-y-0"
            x-transition:enter-delay="0ms"
-           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-3">
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-1">
 
             <h2 class="text-xl font-bold text-white">
                 Workspaces
@@ -154,11 +154,11 @@
 
         <a href="{{ route('projects.index') }}"
            x-show="loaded"
-           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter="transition ease-out duration-[900ms]"
            x-transition:enter-start="opacity-0 translate-y-4"
            x-transition:enter-end="opacity-100 translate-y-0"
-           x-transition:enter-delay="100ms"
-           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-4">
+           x-transition:enter-delay="120ms"
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-2">
 
 
             <h2 class="text-xl font-bold text-white">
@@ -180,11 +180,11 @@
 
         <a href="{{ route('tasks.index') }}"
            x-show="loaded"
-           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter="transition ease-out duration-[900ms]"
            x-transition:enter-start="opacity-0 translate-y-4"
            x-transition:enter-end="opacity-100 translate-y-0"
-           x-transition:enter-delay="200ms"
-           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-5">
+           x-transition:enter-delay="240ms"
+           class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-3">
 
             <h2 class="text-xl font-bold text-white">
                 Tasks
@@ -205,11 +205,11 @@
 
 <a href="{{ route('calendar.index') }}"
    x-show="loaded"
-   x-transition:enter="transition ease-out duration-500"
+   x-transition:enter="transition ease-out duration-[900ms]"
    x-transition:enter-start="opacity-0 translate-y-4"
    x-transition:enter-end="opacity-100 translate-y-0"
-   x-transition:enter-delay="250ms"
-   class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-6">
+   x-transition:enter-delay="360ms"
+   class="bg-[#111827]/80 border border-gray-700 backdrop-blur-xl p-6 rounded-xl shadow-xl hover:border-indigo-500 hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 btn-press animate-fade-in-up stagger-4">
 
     <h2 class="text-xl font-bold text-white">
         📅 Calendar
@@ -225,11 +225,11 @@
 
 <a href="{{ route('pricing.index') }}"
    x-show="loaded"
-   x-transition:enter="transition ease-out duration-500"
+   x-transition:enter="transition ease-out duration-[900ms]"
    x-transition:enter-start="opacity-0 translate-y-4"
    x-transition:enter-end="opacity-100 translate-y-0"
-   x-transition:enter-delay="250ms"
-   class="bg-[#111827]/70 border-2 border-dashed border-gray-600 backdrop-blur-xl p-6 rounded-xl hover:border-indigo-500 transition-all duration-300">
+   x-transition:enter-delay="480ms"
+   class="bg-[#111827]/70 border-2 border-dashed border-gray-600 backdrop-blur-xl p-6 rounded-xl hover:border-indigo-500 transition-all duration-300 btn-press animate-fade-in-up stagger-5">
 
     <h2 class="text-xl font-bold text-gray-300">
         🔒 Calendar
@@ -247,11 +247,11 @@
 
         <a href="{{ route('pricing.index') }}"
            x-show="loaded"
-           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter="transition ease-out duration-[900ms]"
            x-transition:enter-start="opacity-0 translate-y-4"
            x-transition:enter-end="opacity-100 translate-y-0"
-           x-transition:enter-delay="300ms"
-           class="bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl shadow-indigo-500/30 hover:scale-[1.02] transition-all duration-300 btn-press animate-fade-in-up stagger-7">
+           x-transition:enter-delay="480ms"
+           class="bg-gradient-to-r from-[#5B5FEF] to-[#8B5CF6] border border-indigo-400/30 backdrop-blur-xl text-white p-6 rounded-xl shadow-2xl shadow-indigo-500/30 hover:scale-[1.02] transition-all duration-300 btn-press animate-fade-in-up stagger-5">
 
 
             <h2 class="text-xl font-bold">
