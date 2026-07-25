@@ -23,7 +23,10 @@ class ViewServiceProvider extends ServiceProvider
 
             $activeWorkspace = session('active_workspace_id');
 
-            $view->with(compact('navbarWorkspaces', 'activeWorkspace'));
+            $view->with([
+                'navbarWorkspaces' => $workspaces,
+                'activeWorkspace' => $activeWorkspace,
+            ]);
         });
     }
 }
