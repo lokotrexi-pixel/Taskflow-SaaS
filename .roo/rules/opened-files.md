@@ -601,6 +601,96 @@ body::after{
     }
 
 }
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in-down {
+    animation: fade-in-down 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scale-in 0.4s ease-out forwards;
+}
+
+.animate-slide-in-right {
+    animation: slide-in-right 0.4s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+
+.page-enter {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+.page-enter-active {
+    transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+}
+
+.card-enter {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.btn-press {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-press:active {
+    transform: scale(0.97);
+}
+
 # Opened Files
 ## File Name
 resources\js\robot.js
@@ -867,35 +957,3 @@ scene.add(spot.target);
     });
 
 }
-# Opened Files
-## File Name
-package.json
-## File Content
-{
-    "$schema": "https://www.schemastore.org/package.json",
-    "private": true,
-    "type": "module",
-    "scripts": {
-        "build": "vite build",
-        "dev": "vite"
-    },
-    "devDependencies": {
-        "@tailwindcss/forms": "^0.5.2",
-        "@tailwindcss/vite": "^4.0.0",
-        "alpinejs": "^3.4.2",
-        "autoprefixer": "^10.4.2",
-        "concurrently": "^9.0.1",
-        "laravel-vite-plugin": "^3.1",
-        "postcss": "^8.4.31",
-        "tailwindcss": "^3.1.0",
-        "vite": "^8.0.0"
-    },
-    "dependencies": {
-        "chart.js": "^4.5.1",
-        "gsap": "^3.15.0",
-        "lenis": "^1.3.25",
-        "lucide": "^1.23.0",
-        "three": "^0.185.1"
-    }
-}
-
