@@ -383,27 +383,18 @@ body::after{
 =================================================== */
 
 .reveal{
-
-    opacity:0;
-
-    transform:translateY(60px);
-
+    opacity:1;
+    transform:none;
 }
 
 .reveal-left{
-
-    opacity:0;
-
-    transform:translateX(-60px);
-
+    opacity:1;
+    transform:none;
 }
 
 .reveal-right{
-
-    opacity:0;
-
-    transform:translateX(60px);
-
+    opacity:1;
+    transform:none;
 }
 
 /* ===================================================

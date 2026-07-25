@@ -11,34 +11,20 @@ if (!container) {
 
 } else {
 
-    /*
-    |--------------------------------------------------------------------------
-    | Scene
-    |--------------------------------------------------------------------------
-    */
+    const safeWidth = container.clientWidth || 300;
+
+    const safeHeight = container.clientHeight || 400;
 
     const scene = new THREE.Scene();
 
-    /*
-    |--------------------------------------------------------------------------
-    | Camera
-    |--------------------------------------------------------------------------
-    */
-
     const camera = new THREE.PerspectiveCamera(
         45,
-        container.clientWidth / container.clientHeight,
+        safeWidth / safeHeight,
         0.1,
         100
     );
 
     camera.position.set(0, 0.8, 5);
-
-    /*
-    |--------------------------------------------------------------------------
-    | Renderer
-    |--------------------------------------------------------------------------
-    */
 
     const renderer = new THREE.WebGLRenderer({
         antialias: true,
@@ -47,10 +33,7 @@ if (!container) {
 
     renderer.setPixelRatio(window.devicePixelRatio);
 
-    renderer.setSize(
-        container.clientWidth,
-        container.clientHeight
-    );
+    renderer.setSize(safeWidth, safeHeight);
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
