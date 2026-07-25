@@ -86,7 +86,7 @@
                 <span
 class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-blue-300 font-semibold">
 
-                    ?? Modern SaaS Project Management
+                    🚀 Modern SaaS Project Management
 
                 </span>
 
@@ -186,7 +186,7 @@ class="btn-secondary">
 
                 <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
-    ??
+    📁
 
 </div>
 
@@ -211,7 +211,7 @@ class="btn-secondary">
 
                 <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
-    ??
+    📂
 
 </div>
 
@@ -236,7 +236,7 @@ class="btn-secondary">
 
     <div class="glass w-20 h-20 rounded-3xl flex items-center justify-center text-5xl">
 
-        ?
+        ✅
 
     </div>
 
@@ -430,17 +430,17 @@ class="btn-secondary">
 
                 <ul class="space-y-5 mt-10 text-lg">
 
-                    <li>? 1 Workspace</li>
+                    <li>✅ 1 Workspace</li>
 
-                    <li>? 2 Projects</li>
+                    <li>✅ 2 Projects</li>
 
-                    <li>? 5 Tasks</li>
+                    <li>✅ 5 Tasks</li>
 
-                    <li>? Workspace Management</li>
+                    <li>✅ Workspace Management</li>
 
-                    <li>? Project &amp; Task Management</li>
+                    <li>✅ Project &amp; Task Management</li>
 
-                    <li>? Dashboard Overview</li>
+                    <li>✅ Dashboard Overview</li>
 
                 </ul>
 
@@ -483,21 +483,21 @@ class="btn-secondary">
 
                 <ul class="space-y-5 mt-10 text-lg">
 
-               <li>?? Unlimited Workspaces</li>
+               <li>🚀 Unlimited Workspaces</li>
 
-    <li>?? Unlimited Projects</li>
+    <li>🚀 Unlimited Projects</li>
 
-    <li>?? Unlimited Tasks</li>
+    <li>🚀 Unlimited Tasks</li>
 
-    <li>?? Advanced Analytics</li>
+    <li>📊 Advanced Analytics</li>
 
-    <li>?? Activity Timeline</li>
+    <li>🕒 Activity Timeline</li>
 
-    <li>?? Advanced Search &amp; Filter</li>
+    <li>🔍 Advanced Search &amp; Filter</li>
 
-    <li>?? Calendar View</li>
+    <li>📅 Calendar View</li>
     
-    <li>?? Export PDF</li>
+    <li>📄 Export PDF</li>
 
                 </ul>
 
@@ -623,7 +623,7 @@ class="border-t border-white/5 bg-transparent text-slate-400">
 
         <div class="border-t border-white/10 mt-12 pt-8 text-center">
 
-            � {{ date('Y') }} TaskFlow SaaS. All Rights Reserved.
+            © {{ date('Y') }} TaskFlow SaaS. All Rights Reserved.
 
         </div>
 
